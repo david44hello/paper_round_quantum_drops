@@ -1,0 +1,831 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Quantum Particles Can Form One Round Drop without a Container, with the Surface Tension of van der Waals},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\B}{\mathbb{B}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Tr}{Tr}
+\allowdisplaybreaks[1]
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Quantum particles can form one round drop]{Quantum Particles Can Form One Round Drop without a Container, with the Surface Tension of van der Waals}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 81V70, 82B24, 49Q20}
+\keywords{bosons and fermions, self-bound clusters, surface tension, van der Waals theory, Wulff shape, isoperimetric inequality, ground state energy, Kac potentials, finite-range interactions, nonlocal functionals}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25661063}{December 26, 2026, 16:15 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/QSSKS.GFCFS}{mathpreprints.org/QSSKS.GFCFS}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We consider $N$ identical quantum particles, bosons or fermions, in the whole space of $d\ge2$ dimensions, without a container. They have a hard core and a weak attractive pair force that depends only on the distance and has a long but finite range $R$, and they are described by the Schr\"odinger equation. If the attraction is strong enough (its strength is its integral over the space), then for almost every strength they hold together at a positive density, provided that $R$ is large enough, depending on the strength. A recent paper of ours shows that for large $R$ and $N\ge R^d$ their lowest energy is a volume term proportional to $N$ plus a surface term between two constants times $R\,N^{(d-1)/d}$. We determine the surface term and the shape of the clusters. For each given accuracy the following holds if $R$ and $N/R^d$ are large enough, depending on the accuracy and on the strength. The surface term is the energy of the surface of a round ball that contains $N$ particles at the density of the matter, and the energy per area is the surface tension that the theory of van der Waals gives, $R$ times the minimum of a variational problem in one dimension. In every state of $N$ particles whose energy is close enough to the lowest one the particles form one round drop: with a probability close to one the density, averaged over a small fraction of the range, is nearly constant in one ball and nearly zero outside of it, except on a small part of the volume. If the attraction depends also on the direction, then the surface tension may depend on it, too, and in general the ball is replaced by the body of Wulff that belongs to this surface tension. For $R$ and $N$ as above there is also a bound cluster with almost $N$ particles, and to divide a cluster into two large parts costs an energy of the order of its surface. Nothing is assumed about the structure of the matter in the drop. It may be superfluid, normal or crystalline. The proof compares a cluster with matter that is glued together from pieces of independent copies of the cluster, and so it reduces the Schr\"odinger equation of $N$ particles to a variational problem for the density alone.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/QSSKS.GFCFS}{mathpreprints.org/QSSKS.GFCFS} and \href{https://github.com/david44hello/paper_round_quantum_drops/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 16:15 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25661063}{doi:10.5281/zenodo.25661063} (latest \href{https://doi.org/10.5281/zenodo.25661062}{25661062}) \textperiodcentered{} \href{https://github.com/david44hello/paper_round_quantum_drops/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction and results}
+
+\subsection{The question}
+Why is a large drop round? The usual answer has two steps. Matter that holds together by itself has an energy proportional to its volume plus an energy proportional to its surface, and among all bodies with the same volume the ball has the smallest surface. The first step is a statement about the energy of very many particles. For particles like the ones considered here we do not know an earlier proof that derives the coefficient of the energy of the surface from the Schr\"odinger equation, see Section~\ref{sec:known}. The usual answer is also not right for all matter: in a crystal the energy of a surface can depend on its direction, and then the best shape is in general not a ball.
+
+In this paper we answer the question for identical quantum particles, bosons or fermions, with a hard core and a weak attractive pair force of long but finite range. There is no container and no field from outside. If the attraction is strong enough, depends only on the distance and has a long range, then for almost every strength large clusters with nearly the lowest energy are round drops, and the energy of their surface is the one that the theory of van der Waals \cite{vdWaals} gives, in its form for forces of long range. This is true up to an error that is as small as we like if the range is long and the drop is large compared with the range. Nothing is assumed about the structure of the matter in the drop.
+
+\subsection{The model}\label{sec:model}
+Let $d\ge2$. The Hamiltonian of $N$ identical particles in $\R^d$, bosons or fermions, with a spin that takes $\mathsf m\ge1$ values, is
+\begin{equation}\label{eq:H}
+ H_N=-K\sum_{j=1}^N\nabla_j^2+\sum_{i<j}\bigl[\varphi(x_i-x_j)-\alpha\gamma^dJ_0(\gamma(x_i-x_j))\bigr],\qquad K>0 .
+\end{equation}
+The \emph{short force} $\varphi\ge0$ is an even function that is $+\infty$ for $|x|<1$, bounded and Borel measurable for $|x|\ge1$, and zero for $|x|\ge r$, where $r\ge1$. So there is a hard core, and the short force is not attractive. The hard core alone is allowed. The attraction is given by an even, bounded and Borel measurable function $J_0\ge0$ that is continuous almost everywhere, vanishes outside of $[-1,1]^d$ and has $\int J_0=1$. The number $\alpha>0$ is its \emph{strength}, and $\gamma>0$ is small. So the attraction between two particles is weak, and it has the long but finite range $1/\gamma$. Let $E(N)$ be the infimum of the energy \eqref{eq:H} of $N$ particles in the whole space. The number $E(N)$ depends on $\gamma$, too.
+
+Let $a(\rho)$ be the lowest energy per volume at the density $\rho$ of the particles without the attraction, in the limit of a large volume. It is a convex and lower semicontinuous function on $[0,\rho_{\rm cp}]$, where $\rho_{\rm cp}$ is the density of the closest packing, and it is finite for $\rho<\rho_{\rm cp}$. Let $\alpha$ be so large that $a(\rho)<\frac\alpha2\rho^2$ for some $\rho$. Then
+\begin{equation}\label{eq:mustar}
+ \mu_*=\min_{\rho>0}\Bigl(\frac{a(\rho)}\rho-\frac\alpha2\rho\Bigr)<0 .
+\end{equation}
+Let $\rho_2>0$ be the largest density at which the minimum is attained, and
+\begin{equation}\label{eq:W}
+ W(\rho)=a(\rho)-\tfrac\alpha2\rho^2-\mu_*\rho\ \ge0 .
+\end{equation}
+In the theory of van der Waals $W(\rho)$ is the price per volume of matter with the density $\rho$, compared with matter of the density $\rho_2$ and empty space. We assume that there is $c_W>0$ with
+\begin{equation}\label{eq:N}
+ W(\rho)\ \ge\ c_W\min\{\rho,|\rho-\rho_2|\}^2\qquad\text{for }0\le\rho\le\rho_{\rm cp} .
+\end{equation}
+So $W$ is zero only at $0$ and at $\rho_2$. \emph{The assumption \eqref{eq:N} holds for almost every $\alpha$ of the kind above} \cite[Section~1.2 and Theorem~1.2~(a)]{Quantum}. For bosons that are hard disks every $\alpha>0$ is large enough, and for bosons that are hard balls in three dimensions every $\alpha>8\pi K$, by the formulas for dilute gases, see \cite{Quantum}.
+
+In \cite{Quantum} we proved that under these assumptions the particles are \emph{self-bound} if $\gamma$ is small. There is a number $\mu_\gamma<0$, which tends to $\mu_*$ for $\gamma\to0$, with $E(N)\ge\mu_\gamma N$ and $E(N)/N\to\mu_\gamma$, and
+\begin{equation}\label{eq:bounds}
+ c\,\min\Bigl\{N,\frac{N^{(d-1)/d}}\gamma\Bigr\}\ \le\ E(N)-\mu_\gamma N\ \le\ C\,\min\Bigl\{N,\frac{N^{(d-1)/d}}\gamma\Bigr\}
+\end{equation}
+for small $\gamma$ and all $N\ge1$, with constants $c,C>0$ that do not depend on $\gamma$. So $\mu_\gamma N$ is the energy of the volume, and the rest is an energy of the surface. Here we determine this rest and the shape of the clusters.
+
+\subsection{The surface tension of van der Waals}\label{sec:tension}
+We put $J=\alpha J_0$. Let $e$ be a unit vector in $\R^d$ and $J^e(s)=\int_{x\cdot e=s}J(x)\,dx$ the integral of $J$ over a plane that is orthogonal to $e$. For a \emph{profile} $g:\R\to[0,\rho_2]$, a measurable function with $g(s)\to\rho_2$ for $s\to-\infty$ and $g(s)\to0$ for $s\to\infty$, let
+\begin{equation}\label{eq:profile}
+ \mathcal F^e(g)=\int W(g(s))\,ds+\frac14\iint J^e(s-s')\,(g(s)-g(s'))^2\,ds\,ds',
+\end{equation}
+and let
+\begin{equation}\label{eq:tau}
+ \tau(e)=\inf_g\mathcal F^e(g) .
+\end{equation}
+In the theory of van der Waals a plane surface that is orthogonal to $e$ has the energy $\tau(e)/\gamma$ per area. (In \eqref{eq:profile} lengths are measured in units of the range $1/\gamma$, and $J^e(s)$ is defined for almost every $s$.) The number $\tau(e)$ depends only on $K$, $\varphi$, $\alpha$, $J_0$, the dimension and the kind of the particles (bosons or fermions, and their spin). We have $0<\tau(e)<\infty$, and if $J_0$ depends only on the Euclidean length, then $\tau(e)=\tau$ does not depend on $e$. The \emph{body of Wulff}
+\begin{equation}\label{eq:wulff}
+ \Omega=\{x\in\R^d:x\cdot e<\tau(e)\text{ for all unit vectors }e\}
+\end{equation}
+is open, bounded, convex and symmetric. Let $\mathsf D=|\Omega|^{-1/d}\,\Omega$ be the body of the same shape with the volume $1$, and let
+\[
+ \kappa=d\,|\Omega|^{1/d} .
+\]
+By the inequality of Wulff $\kappa$ is the least value of the surface energy $\int_{\partial E}\tau(e_x)\,dS(x)$ of all bodies $E$ with the volume $1$ (all sets of finite perimeter, with the integral over the reduced boundary), where $e_x$ is the outer normal, and up to sets of measure zero only the bodies $x+\mathsf D$ have this surface energy, see \cite{FMP}. \emph{If $J_0$ depends only on the Euclidean length, then $\mathsf D$ is the ball with the volume $1$, and $\kappa$ is $\tau$ times the surface area of this ball.}
+
+\subsection{Results}
+In all results the assumptions of Section~\ref{sec:model} hold, with a fixed strength $\alpha$ for which \eqref{eq:N} is true. The numbers $\gamma_0$, $V_0$, $\varepsilon$ and $c$ that are found in them depend on the data of the model and on the numbers that are given before them, but not on $\gamma$ and $N$.
+
+\begin{theorem}[Energy of the surface]\label{thm:surface}
+For each $\varepsilon>0$ there are $\gamma_0,V_0>0$ such that for $0<\gamma\le\gamma_0$ and all $N\ge V_0\gamma^{-d}$
+\[
+ (1-\varepsilon)\,\kappa\,\rho_2^{-\frac{d-1}d}\,\frac{N^{(d-1)/d}}\gamma\ \le\ E(N)-\mu_\gamma N\ \le\ (1+\varepsilon)\,\kappa\,\rho_2^{-\frac{d-1}d}\,\frac{N^{(d-1)/d}}\gamma .
+\]
+\end{theorem}
+The drop with the volume $N/\rho_2$ and the shape of $\mathsf D$ has the surface energy $\kappa(N/\rho_2)^{(d-1)/d}/\gamma$, if the energy per area is $\tau(e)/\gamma$. So for an attraction that depends only on the distance the theorem says that \emph{a large cluster has, up to a small relative error, the surface energy of a round ball with the density $\rho_2$ and the surface tension $\tau/\gamma$}. A cube with the side $1/\gamma$ contains about $\rho_2\gamma^{-d}$ particles of the matter. So the condition $N\ge V_0\gamma^{-d}$ says that the drop is large compared with the range of the force. The formula cannot hold down to much smaller drops: for $N\le\gamma^{-d}$ the energy $E(N)-\mu_\gamma N$ is of the order $N$, by \eqref{eq:bounds}. For $N<V_0\gamma^{-d}$ we have in general only these bounds.
+
+For the shape we have to say what the density of a state is. Let $X\subset\R^d$ be the set of the positions of the $N$ particles. A state of $N$ particles is given by a normalized wave function or, more generally, by a density matrix. In such a state $X$ is random. For a wave function $\Psi$ the positions of the particles have the joint density $|\Psi|^2$, summed over the spins. We fix a small number $h>0$, and for $y\in\R^d$ let
+\begin{equation}\label{eq:averaged}
+ \rho_X(y)=(\gamma/h)^d\cdot\bigl(\text{the number of the }x\in X\text{ with }\gamma x\in y+[-\tfrac h2,\tfrac h2)^d\bigr) .
+\end{equation}
+This is the density averaged over a cube whose side is $h$ times the range $1/\gamma$. The variable $y$ is the position in units of the range, so $\int\rho_X(y)\,dy=\gamma^dN$.
+
+\begin{theorem}[Shape]\label{thm:shape}
+For all $h,\eta>0$ there are $\varepsilon,\gamma_0,V_0>0$ such that the following holds for $0<\gamma\le\gamma_0$ and all $N\ge V_0\gamma^{-d}$. Take a state of $N$ particles in $\R^d$ with an energy of at most $E(N)+\varepsilon N^{(d-1)/d}/\gamma$. Then with a probability of at least $1-\eta$ there is a point $z\in\R^d$ with
+\[
+ \int_{\R^d}\bigl|\rho_X(y)-\rho_2\,1_D(y)\bigr|\,dy\ \le\ \eta\,\gamma^dN,\qquad D=z+\Bigl(\frac{\gamma^dN}{\rho_2}\Bigr)^{1/d}\mathsf D .
+\]
+If $J_0$ depends only on the Euclidean length, then $D$ is a ball.
+\end{theorem}
+So there is \emph{one} drop. It is round if the attraction depends only on the distance, its density is nearly $\rho_2$, and outside of it there are at most $\eta N$ particles. (The two densities in the theorem have the same integral, so the integral of $\rho_X$ over the complement of $D$ is at most $\frac\eta2\gamma^dN$. Since $D$ is convex and the cube in \eqref{eq:averaged} is symmetric, each particle $x\in X$ with $\gamma x\notin D$ contributes at least $\frac12\gamma^d$ to this integral.) The theorem holds for every state with nearly the lowest energy. The point $z$ depends on the positions of the particles. The drop can be anywhere in space, and the theorem does not say where it is.
+
+\begin{corollary}[One bound cluster]\label{cor:cluster}
+For each $\eta\in(0,\frac12)$ there are $c,\gamma_0,V_0>0$ such that for $0<\gamma\le\gamma_0$ and all $N\ge V_0\gamma^{-d}$
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item $E(k)+E(N-k)-E(N)\ge c\,N^{(d-1)/d}/\gamma$ for all integers $k$ with $\eta N\le k\le(1-\eta)N$.
+\item There is an integer $k$ with $(1-\eta)N\le k\le N$ and $E(k)<E(j)+E(k-j)$ for all $0<j<k$. For this $k$ the Hamiltonian of $k$ particles without the motion of the center of mass has an eigenvalue at the bottom of its spectrum: there is a bound cluster of $k$ particles.
+\end{enumerate}
+\end{corollary}
+So to divide a large cluster into two large parts costs an energy of the order of its surface, and if $\eta$ is given and the range is long enough, then for every large $N$ there is a bound cluster with at least $(1-\eta)N$ and at most $N$ particles. We do not know whether every number is possible.
+
+\emph{What the results do not say.} The two limits come in this order: first an accuracy is given, then the range has to be long enough, depending on the accuracy, and then the drop has to be large compared with the range. We do not prove that for a fixed range the surface energy divided by $N^{(d-1)/d}$ has a limit for $N\to\infty$. We determine the energy of the surface of a free cluster up to a small relative error. A surface tension of the quantum particles themselves, as the energy per area of a plane surface at a fixed range, is not defined here, and we do not prove that it exists. If the matter is a crystal, then at a fixed range the surface energy may depend a little on the direction also for a force that depends only on the distance, and a very large drop may have a shape that is a little different from a ball. The theorems say that such effects become small if the range is long. They say nothing about the positions of single particles, about the roughness of the surface on scales that are small compared with the drop, or about positive temperature. And they do not say whether the matter is a liquid. It may be superfluid, normal or crystalline.
+
+\subsection{What was known}\label{sec:known}
+\emph{The surface tension of van der Waals.} The number \eqref{eq:tau} is not new. The idea to find the surface tension from a problem of minimum goes back to van der Waals \cite{vdWaals}, who minimized in 1893 the free energy of a layer in which the density changes continuously. For functionals with a force of finite range, as in \eqref{eq:profile}, Alberti and Bellettini proved that there is a best profile \cite{AlbertiBellettiniI}, and that on bounded regions only the surface energy with the density $\tau(e)$ is left in the limit in which the range is small compared with the region \cite{AlbertiBellettiniII}. We use their theorems. In the whole space mass can move away to infinity. For the local energy of Allen and Cahn there, with a constraint for a nonlinear function of the density, Maggi and Restrepo \cite{MaggiRestrepo} proved that, if the layer is thin compared with the drop, the minimizers are radial, and that they are stable, uniformly in the width of the layer, up to translations and with a distance that is measured after a change of the variable. For nonlocal energies with one special function $W$ Cesaroni and Novaga \cite{CesaroniNovaga} proved that there is a minimizer for each mass. Novaga, Paolini, Stepanov and Tortorelli \cite{NPST} proved for sets with a fixed volume and bounded perimeters that a subsequence keeps all of the volume in countably many local limits, after translations that separate from each other. The step from bounded regions to the whole space in Section~\ref{sec:functional} is of this kind. We give a short proof for our functional, and we do not claim that this step is new. For Ising spins with a weak force of long range, below the critical temperature, the number of this kind, with the free energy of the spins in place of $a$, says how likely an interface is. In certain limits the logarithm of the probability that the averaged magnetization is close to a given profile of the two phases is to leading order $-\frac1T$ times the energy of the interface. Here $T$ is the temperature of the spins, and the interface has the energy $\tau/\gamma$ per area as above, if lengths are measured in units of the lattice. Alberti, Bellettini, Cassandro and Presutti \cite{ABCP} proved this on a torus, if the size and the range tend to infinity together on a certain scale. For the case that first the size and then the range tends to infinity Benois, Bodineau, Butt\`a and Presutti \cite{BBBP} proved a weak principle of large deviations, and Benois, Bodineau and Presutti \cite{BBP} the full one. So at a long but finite range one can say that the drops in typical configurations are nearly round after averaging, if the mean value of the spins is prescribed close enough to the one of a pure phase, see \cite[Section~1.3.4]{BIV}. (For the condition on the mean value compare Theorem~2.1.2 there, which is for a force between nearest neighbors and for a mean value of at most a given number.) Among the results for forces of long but finite range this is the closest relative of Theorem~\ref{thm:shape} that we know. For the functional that belongs to such spins, on a torus and with a given mean value, Carlen, Carvalho, Esposito, Lebowitz and Marra \cite{CCELM} determined the leading term of the lowest value for large tori, on the scale of the mean value on which a drop begins to form. For the spins in these papers the two phases are related by a change of the sign. For Ising spins with a force between nearest neighbors the body of Wulff was derived from the microscopic model, see the review of Bodineau, Ioffe and Velenik \cite{BIV}. For a lattice model of spins without this symmetry Bodineau and Presutti \cite{BodineauPresutti} proved at low temperature that the surface tension exists, and that the body of Wulff that belongs to it is the shape of the drop. In the present paper one phase is empty space, there is no symmetry between the two phases, and the particles are quantum particles in the continuum.
+
+\emph{Classical particles in the continuum at positive temperature.} Lebowitz, Mazel and Presutti \cite{LMP99} proved a transition between two densities for point particles with an attraction of pairs and a repulsion of groups of four particles, both of long but finite range. For the functional of the density that belongs to this model in the limit of infinite range De Masi and Gobron \cite{DeMasiGobron} derived the energy of the surface on a torus, in an interval of temperatures below the critical one and in the limit in which the range is small compared with the torus. We do not know a proof of such a result for the particles of this model at a finite range. In the model of Widom and Rowlinson the energy is, up to a constant for each particle, the volume of the union of the balls with a fixed radius around the particles. For this model Chayes, Chayes and Koteck\'y \cite{CCK} proved, in its equivalent form with two kinds of particles, that the tension of an interface exists, and Schreiber \cite{Schreiber} considered the coexistence of the two phases in a joint limit, in which the density tends to infinity and the radius of the balls becomes small compared with the system. There the leading cost of a shape is proportional to its perimeter, see the account in the first version of \cite{DJKP}, arXiv:1907.00453v1, Section~2.3. Den Hollander, Jansen, Koteck\'y and Pulvirenti \cite{DJKP} considered this model on a two-dimensional torus of a fixed size, in the limit of low temperature and with an activity that is larger by a fixed factor than the one at which the two phases coexist. They found the leading cost of each shape of the union of the disks around the particles, and proved that among the shapes with a given area, in a certain interval, exactly the disks have the lowest cost, with a quantitative stability. This is a theorem on the particles themselves at a fixed range of the force, while we need a long range. On the other hand, the size of the drop is comparable to the range there, and the number of the particles is not fixed.
+
+\emph{The shape of clusters of classical particles.} For disks in the plane that attract each other only at contact Harborth \cite{Harborth} found the largest number of contacts, and so the lowest energy, for each number of disks. Heitmann and Radin \cite{HeitmannRadin} proved that in each cluster with the lowest energy the centers lie on a triangular lattice, and Au Yeung, Friesecke and Schmidt \cite{AFS} that the shape of these clusters tends to a regular hexagon. For squares in the plane with parallel sides that attract each other at contact the body of Wulff is an octagon, by Del Nin and De Luca \cite{DelNinDeLuca}. In these examples the forces have a very short range, and the shape shows the lattice. For the planar Lennard-Jones potential, whose range is infinite, a revision of a manuscript by Qiu, Li, Li and Chen \cite{QLLC}, which still awaits an independent review, states that large clusters with the lowest energy approach a body of Wulff after rescaling and rigid motions. Kubin and Ponsiglione \cite{KubinPonsiglione} considered hard spheres with an attraction that decreases like a power of the distance and has no finite range, in the limit of small spheres. In one case, with a confining field that increases with the distance from a center, and in another one, with a cutoff at small distances and a given volume, the limit problem is solved by balls.
+
+\emph{Quantum particles.} That large drops of a quantum liquid have an energy of the volume and an energy of the surface is used in many parts of physics, first of all for nuclei, where the coefficients were also computed numerically from mean field models \cite{RBNV}. Bulgac \cite{Bulgac} calculated the surface tension of a drop of bosons in an effective theory, and Zwerger \cite{Zwerger} studied how the energy of the surface changes the point at which a finite number of bosons loses its binding. Free clusters of quantum particles are well understood in the \emph{mean field regime}, in which the strength of the pair force is divided by the number of the particles. Lieb and Yau \cite{LiebYau} treated bosons (and fermions, with another power of the number of the particles) with gravity. For a large class of forces between bosons Lewin, Nam and Rougerie \cite{LewinNamRougerie} proved that the energy per particle tends to the lowest value of the functional of Hartree, and Brooks and Seiringer \cite{BrooksSeiringer} constructed, under their assumptions, states with nearly the lowest energy that are condensed in one minimizer of this functional. These results do not give a law for the surface of a drop that grows at a fixed density. We do not know an earlier proof that determines the sharp coefficient of the energy of the surface, or the shape, of a free drop of quantum particles in the continuum that hold together at a positive density by pair forces of finite range, in a limit like the one here. The bounds \eqref{eq:bounds} are from \cite{Quantum}, and they do not give a shape.
+
+\subsection{The idea of the proof}\label{sec:idea}
+\emph{The cluster is compared with itself.} We put the cluster at a random position on a very large torus. In \cite{Quantum} we find the dense domains of this state (they are defined in Section~\ref{sec:state}) with a test that costs only a small part of the energy of their surfaces. Then we take many independent copies of the state, cut out their dense domains and fill the whole torus with them. The new state has no surfaces up to the cuts, and its energy cannot be below the lowest energy per volume. So the mean energy of the dense domains of the cluster, with their share of the forces across the cuts, is at least $\mu_\gamma$ per particle, up to a small error that is paid by the blocks of space outside of these domains. What the cluster has above $\mu_\gamma N$ is then, up to a small part, at least the price of all these blocks. In \cite{Quantum} we needed only that this price is positive for each block of a surface.
+
+\emph{The price is exactly the functional of van der Waals.} Here we keep it. We take a state with an energy as close to $E(N)$ as we like. Let $v$ be the function that is $\rho_2$ on the dense domains, and outside of them the density of the particles, averaged over blocks that are small compared with the range, and at most $\rho_2$. We show
+\begin{equation}\label{eq:key}
+ E(N)-\mu_\gamma N\ \ge\ (1-\varepsilon)\,\gamma^{-d}\,\E\,\mathcal F(v),\qquad\mathcal F(v)=\int W(v)\,dy+\frac14\iint J(y-y')\,(v(y)-v(y'))^2\,dy\,dy',
+\end{equation}
+up to a term that vanishes if the torus becomes large and the energy of the state tends to $E(N)$. Here lengths are measured in units of the range, and $\E$ is the mean value over the random positions of the particles and over the random labels with which the dense domains are found. There are two points. First, consider a pair of blocks on the two sides of a cut, and replace the density in the dense domain by $\rho_2$. Up to small errors the pair gives at least the term that it has in $\mathcal F(v)$, and exactly this term if the density of the particles in the block outside of the dense domain is at most $\rho_2$. This is because the glued matter has the same linear terms. Second, in blocks with very few particles we know nothing about the short force and the kinetic energy except that they are not negative. This is enough: $a(\rho)/\rho\to0$ for $\rho\to0$, so there the price is given by the number of particles alone, up to a small part of itself. So the Schr\"odinger equation of $N$ particles is reduced to a problem for functions.
+
+\emph{The functional.} Because of the hard core and the shape of $W$ this problem is the one of \cite{AlbertiBellettiniI,AlbertiBellettiniII}. But their limit theorem is about bounded regions, and a drop in the whole space could divide into parts that move away from each other. We cut the space into large cubes. The parts of $v$ in the cubes have together nearly the same energy as $v$, and very small parts have almost no mass. Since the surface energy of several bodies is larger than the one of a single body with the same volume, one cube contains nearly everything. In this cube the limit theorem and the stability of the inequality of Wulff, proved by Figalli, Maggi and Pratelli \cite{FMP}, give the shape.
+
+\emph{The upper bound.} We cut a body with the best shape out of the matter that fills the space, and put around it a layer with the best profile, in which each block contains particles in their own lowest state at the given density. The number of particles in this state is not fixed. But $E(N')\ge\mu_\gamma N'$ for each $N'$, so we find a number a little below $N$ with an energy that is not too large. The particles that are missing form a small second cluster, whose energy is small by \eqref{eq:bounds}.
+
+\paragraph{Notation.} $|x|$ is the Euclidean length in $\varphi$, in the hard core condition, in Section~\ref{sec:tension} and in Section~\ref{sec:functional}, and otherwise the largest absolute value of a coordinate. From here on $C$ and $c$ are positive numbers that depend only on $d,\mathsf m,K,\varphi,J_0,\alpha,\rho_2,c_W$ and may change from line to line.
+
+\section{The functional of the density}\label{sec:functional}
+This section contains no particles. We study the functional $\mathcal F$ of \eqref{eq:key} for a density $v$ on $\R^d$, $d\ge2$. In this section $|x|$ is the Euclidean length, and $|E|$ is the volume of a set $E$.
+
+\subsection{Assumptions and quoted theorems}
+Of the function $W$ in \eqref{eq:W} we use only its values on $[0,\rho_2]$. There it is continuous, since $a$ is convex, lower semicontinuous and finite on $[0,\rho_2]$. We have
+\begin{equation}\label{eq:Wass}
+ W(0)=W(\rho_2)=0,\qquad W(v)\ \ge\ c\,\min\{v,(v-\rho_2)^2\}\quad\text{for }0\le v\le\rho_2 .
+\end{equation}
+For small $v$ this follows from $a\ge0$ and $\mu_*<0$, and for the other $v$ from \eqref{eq:N}. The function $J=\alpha J_0\ge0$ is bounded, even and measurable, it vanishes outside of $[-1,1]^d$, and $\int J=\alpha>0$. No other symmetry of $J$ is used. Let $\mathcal V$ be the set of all measurable functions $v:\R^d\to[0,\rho_2]$ with $\int v<\infty$. For $v\in\mathcal V$
+\begin{equation}\label{eq:functional}
+ \mathcal F(v)=\int W(v(y))\,dy+\frac14\iint J(y-y')\,\bigl(v(y)-v(y')\bigr)^2\,dy\,dy' .
+\end{equation}
+
+We use two theorems of Alberti and Bellettini. They are stated for functions with values near $\pm1$. Therefore we put
+\[
+ u=\frac2{\rho_2}v-1,\qquad J_{\rm AB}=\frac{\rho_2^2}4J,\qquad W_{\rm AB}(t)=\begin{cases}W\bigl(\frac{\rho_2}2(t+1)\bigr)&\text{for }|t|\le1,\\(|t|-1)^2&\text{for }|t|>1.\end{cases}
+\]
+Then $J_{\rm AB}(y-y')(u(y)-u(y'))^2=J(y-y')(v(y)-v(y'))^2$, and all assumptions in these papers are satisfied: $J_{\rm AB}\ge0$ is even and integrable with $\int J_{\rm AB}(x)\,|x|\,dx<\infty$, and $W_{\rm AB}\ge0$ is continuous on $\R$, vanishes only at $\pm1$ and grows at least linearly at infinity.
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+\item \emph{Profiles} \cite[Theorems~2.4 and 3.3]{AlbertiBellettiniI}. The infimum in \eqref{eq:tau} is attained by a non-increasing function $g$, and $\tau(e)$ is the number $\sigma(e)$ of these authors. (They look at functions with values in $[-1,1]$ that tend to $\mp1$ in the directions $\mp e$. Since $J$ is even, $\sigma(e)=\sigma(-e)$. It makes no difference if values outside of $[-1,1]$ are allowed, since to cut off a function at $-1$ and $1$ does not increase the energy, see \cite[Remark~2.5]{AlbertiBellettiniI}.)
+\item \emph{Shape of $\tau$} \cite[Remark~1.6]{AlbertiBellettiniII}. The infimum of $\tau$ over all unit vectors is positive, and the function $x\mapsto|x|\,\tau(x/|x|)$ is convex.
+\end{enumerate}
+A step function in \eqref{eq:tau} shows that $\tau\le C$. By (ii) $\tau$ is continuous, the body $\Omega$ in \eqref{eq:wulff} is open, bounded and convex, it contains $0$, and $\sup_{x\in\Omega}x\cdot e=\tau(e)$ for each unit vector $e$. For a set $E$ of finite perimeter let
+\[
+ \mathcal P(E)=\int_{\partial^*E}\tau(\nu_E)\,d\mathcal H^{d-1},
+\]
+where $\partial^*E$ is the reduced boundary and $\nu_E$ the outer normal. The inequality of Wulff in the sharp form of Figalli, Maggi and Pratelli \cite[Theorem~1.1]{FMP} says: for each set $E$ of finite perimeter with $0<|E|<\infty$ there is $z\in\R^d$ such that
+\begin{equation}\label{eq:stable}
+ \mathcal P(E)\ \ge\ \kappa\,|E|^{(d-1)/d}\qquad\text{and}\qquad\bigl|E\,\triangle\,(z+|E|^{1/d}\,\mathsf D)\bigr|\ \le\ C\,|E|\,\Bigl(\frac{\mathcal P(E)}{\kappa|E|^{(d-1)/d}}-1\Bigr)^{1/2} .
+\end{equation}
+
+\begin{proposition}[Lower bound and shape]\label{prop:shape}
+For each $\eta>0$ there are $\varepsilon>0$ and $V_0$ such that for all $v\in\mathcal V$ with $V=\int v\ge V_0$
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item $\mathcal F(v)\ge(1-\eta)\,\kappa\,(V/\rho_2)^{(d-1)/d}$, and
+\item if $\mathcal F(v)\le(1+\varepsilon)\,\kappa\,(V/\rho_2)^{(d-1)/d}$, then there is $z\in\R^d$ with
+\[
+ \int\bigl|v-\rho_2\,1_{z+(V/\rho_2)^{1/d}\mathsf D}\bigr|\,dy\ \le\ \eta\,V .
+\]
+\end{enumerate}
+\end{proposition}
+
+\subsection{Cutting into cubes}
+For $\lambda\ge1$ let $J_\lambda(x)=\lambda^dJ(\lambda x)$ and
+\[
+ \mathcal F_\lambda(u)=\lambda\int W(u)\,dx+\frac\lambda4\iint J_\lambda(x-x')\,\bigl(u(x)-u(x')\bigr)^2\,dx\,dx',\qquad u\in\mathcal V .
+\]
+If $u(x)=v(\lambda x)$, then $\mathcal F(v)=\lambda^{d-1}\mathcal F_\lambda(u)$ and $\int v=\lambda^d\int u$.
+
+\begin{lemma}\label{lem:cubes}
+Let $\mathfrak R\ge1$, $\lambda\ge1$ and $u\in\mathcal V$ with $\int u=\rho_2$. There is a partition of $\R^d$ into cubes $Q_i$ with side $\mathfrak R$ such that the functions $u_i=u\,1_{Q_i}$ satisfy $\sum_i\mathcal F_\lambda(u_i)\le\mathcal F_\lambda(u)+C/\mathfrak R$.
+\end{lemma}
+\begin{proof}
+Since $W(0)=0$, the terms with $W$ on both sides are equal. A pair $(x,x')$ in one cube gives the same on both sides. For a pair in two different cubes the left side has $u(x)^2+u(x')^2$ in place of $(u(x)-u(x'))^2$. This is larger by $2u(x)u(x')$. We take the mean value over all shifts of the partition. A pair with $J_\lambda(x-x')\ne0$ is separated with a probability of at most $d/(\lambda\mathfrak R)$. So the mean value of the difference is at most
+\[
+ \frac\lambda4\cdot\frac d{\lambda\mathfrak R}\iint J_\lambda(x-x')\,2u(x)u(x')\,dx\,dx'\ \le\ \frac{d\,\alpha\,\rho_2^2}{2\,\mathfrak R} .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Small pieces are expensive]\label{lem:small}
+For $\lambda\ge1$ and $u\in\mathcal V$ with $m=\int u$ we have $m\le C\,(\lambda^{-1}+m^{1/d})\,\mathcal F_\lambda(u)$.
+\end{lemma}
+\begin{proof}
+Let $\chi(x)=1$ if $u(x)>\frac{\rho_2}2$, and $\chi(x)=0$ otherwise. The function $(t-t')^2+W(t)+W(t')$ is continuous and positive for $\frac{\rho_2}2\le t\le\rho_2$ and $0\le t'\le\frac{\rho_2}2$. So it is at least $c$ there. Hence $|\chi(x)-\chi(x')|\le C[(u(x)-u(x'))^2+W(u(x))+W(u(x'))]$ for all $x,x'$, and
+\[
+ \iint J_\lambda(x-x')\,|\chi(x)-\chi(x')|\,dx\,dx'\ \le\ \frac C\lambda\,\mathcal F_\lambda(u) .
+\]
+The function $J*J$ is continuous, and $(J*J)(0)=\int J^2>0$, since $J$ is even. So $J*J\ge c$ on a ball with a radius $q\le1$. By the triangle inequality the last bound holds also with $J_\lambda*J_\lambda=(J*J)_\lambda$ in place of $J_\lambda$ and another $C$. Therefore
+\begin{equation}\label{eq:chi}
+ \lambda^d\int_{|h|\le q/\lambda}\int|\chi(x+h)-\chi(x)|\,dx\,dh\ \le\ \frac C\lambda\,\mathcal F_\lambda(u) .
+\end{equation}
+Let $\psi\ge0$ be a smooth function with support in the ball with the radius $q$ and integral $1$, $\psi_\lambda(h)=\lambda^d\psi(\lambda h)$ and $w=\chi*\psi_\lambda$. By \eqref{eq:chi} we have $\int|w-\chi|\le C\lambda^{-1}\mathcal F_\lambda(u)$. Since $\int\nabla\psi_\lambda=0$, we have $\nabla w(x)=\int\nabla\psi_\lambda(h)(\chi(x-h)-\chi(x))dh$. So \eqref{eq:chi} gives also $\int|\nabla w|\le C\,\mathcal F_\lambda(u)$. The set $\{\chi=1\}$ has a volume of at most $2m/\rho_2$. By the inequalities of H\"older and Sobolev
+\[
+ \int\chi\ \le\ \int|w-\chi|+\int_{\{\chi=1\}}w\ \le\ \frac C\lambda\,\mathcal F_\lambda(u)+\Bigl(\frac{2m}{\rho_2}\Bigr)^{1/d}\Bigl(\int w^{d/(d-1)}\Bigr)^{(d-1)/d},
+\]
+and the last factor is at most $C\int|\nabla w|\le C\,\mathcal F_\lambda(u)$. Finally $m\le\rho_2\int\chi+\int_{\{\chi=0\}}u$. By \eqref{eq:Wass} $u\le C\,W(u)$ if $u\le\frac{\rho_2}2$. So the last integral is at most $C\lambda^{-1}\mathcal F_\lambda(u)$.
+\end{proof}
+
+\begin{lemma}[Limit of one piece]\label{lem:piece}
+Let $\lambda_n\to\infty$, and let $w_n\in\mathcal V$ vanish outside of a fixed closed cube $Q$, with bounded energies $\mathcal F_{\lambda_n}(w_n)$. Then a subsequence of $(w_n)$ converges in $L^1$ to $\rho_21_E$ for a set $E\subset Q$ of finite perimeter, and $\mathcal P(E)\le\liminf\mathcal F_{\lambda_n}(w_n)$ along this subsequence.
+\end{lemma}
+\begin{proof}
+Let $Q'$ be an open cube that contains $Q$. (It is a bounded open set with a Lipschitz boundary, as is assumed in \cite{AlbertiBellettiniII}.) In the notation $u$, $J_{\rm AB}$, $W_{\rm AB}$ of above and with $\lambda_n^{-1}$ as the small parameter the functional $F_\varepsilon(\,\cdot\,,Q')$ of \cite{AlbertiBellettiniII} is the part of $\mathcal F_{\lambda_n}(w_n)$ in which $x$ and $x'$ are in $Q'$. So it is at most $\mathcal F_{\lambda_n}(w_n)$. By \cite[Theorem~1.4~(i)]{AlbertiBellettiniII} a subsequence converges in $L^1(Q')$ to a function with the values $0$ and $\rho_2$, that is, to $\rho_21_E$ for a set $E$ of finite perimeter in $Q'$. Since the functions $w_n$ vanish outside of $Q$, we can take $E\subset Q$. So $E$ has finite perimeter in $\R^d$, and its reduced boundary is contained in $Q\subset Q'$. By \cite[Theorem~1.4~(ii)]{AlbertiBellettiniII} and (i) above the lower limit of the energies is at least $\mathcal P(E)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:shape}]
+Assume that the proposition is false for some $\eta\in(0,1)$. Then there are $v_n\in\mathcal V$ with $V_n=\int v_n\to\infty$ such that $\mathcal F(v_n)\le(1+\frac1n)\kappa(V_n/\rho_2)^{(d-1)/d}$ for each $n$, and for each $n$ (a) or the claim in (b) is false. Let $\lambda_n=(V_n/\rho_2)^{1/d}$ and $u_n(x)=v_n(\lambda_nx)$. So $\int u_n=\rho_2$ and $\mathcal F_{\lambda_n}(u_n)\le(1+\frac1n)\kappa$. We take a subsequence for which $\mathcal F_{\lambda_n}(u_n)$ converges to a number $\ell\le\kappa$. We show that
+\begin{equation}\label{eq:twoclaims}
+ \ell=\kappa\qquad\text{and}\qquad\liminf_{n\to\infty}\,\inf_{z\in\R^d}\int\bigl|u_n-\rho_21_{z+\mathsf D}\bigr|\,dx=0 .
+\end{equation}
+The first claim shows that (a) is true for all large $n$ in the subsequence, and by the second one the claim in (b) is true for infinitely many of them. This is a contradiction.
+
+Let $\mathfrak R\ge1$ and $0<t\le1$. In the following $C$ does not depend on $\mathfrak R$, $t$ and $n$. For each $n$ we take the cubes of Lemma~\ref{lem:cubes}. The pieces of $u_n$ have together an energy of at most $\mathcal F_{\lambda_n}(u_n)+C/\mathfrak R\le C$. We call a piece \emph{small} if its integral is at most $t$. By Lemma~\ref{lem:small} the integrals of the small pieces have a sum of at most $C(\lambda_n^{-1}+t^{1/d})$. There are at most $\rho_2/t$ other pieces. For a subsequence their number does not depend on $n$. We shift each of them to the cube $[0,\mathfrak R]^d$ and use Lemma~\ref{lem:piece}. So for a subsequence they converge in $L^1$ to $\rho_21_{E_1},\dots,\rho_21_{E_p}$, with
+\begin{equation}\label{eq:pieces}
+ \sum_{i=1}^p\mathcal P(E_i)\ \le\ \ell+\frac C{\mathfrak R},\qquad1-Ct^{1/d}\ \le\ \sum_{i=1}^p|E_i|\ \le\ 1 .
+\end{equation}
+Let $t$ be so small that $1-Ct^{1/d}>0$, and let $E$ be one of the sets $E_i$ with the largest volume. So $0<|E|\le1$. By \eqref{eq:stable} and since $|E_i|^{(d-1)/d}\ge|E|^{-1/d}|E_i|$,
+\begin{equation}\label{eq:onecube}
+ \kappa\,|E|^{-1/d}\,(1-Ct^{1/d})\ \le\ \sum_{i=1}^p\kappa\,|E_i|^{(d-1)/d}\ \le\ \ell+\frac C{\mathfrak R} .
+\end{equation}
+Since $|E|\le1$, we have $\ell\ge\kappa(1-Ct^{1/d})-C/\mathfrak R$, and we get $\ell\ge\kappa$ for $t\to0$ and $\mathfrak R\to\infty$. So $\ell=\kappa$.
+
+Let $q=t^{1/d}+\mathfrak R^{-1}$. By \eqref{eq:onecube} we have $|E|\ge1-Cq$. \emph{So one cube contains almost everything.} By \eqref{eq:pieces} $\mathcal P(E)\le\kappa+C/\mathfrak R$. Hence for small $q$ \eqref{eq:stable} gives $z$ with $|E\,\triangle\,(z+|E|^{1/d}\mathsf D)|\le Cq^{1/2}$. Since $|E|^{1/d}\mathsf D\subset\mathsf D$, and the volumes of these two sets differ by at most $Cq$, we have $|E\,\triangle\,(z+\mathsf D)|\le Cq^{1/2}$. Outside of the cube that belongs to $E$ the integral of $u_n$ is at most $Cq$ for large $n$, because the integral over this cube tends to $\rho_2|E|$. So for large $n$ in the subsequence there is $z_n$ with
+\[
+ \int\bigl|u_n-\rho_21_{z_n+\mathsf D}\bigr|\,dx\ \le\ Cq^{1/2} .
+\]
+Since $q$ can be as small as we like, this is the second claim in \eqref{eq:twoclaims}.
+\end{proof}
+
+We use the proposition for the random density of a state.
+
+\begin{corollary}\label{cor:random}
+For each $\eta>0$ there are $\varepsilon>0$ and $V_0$ with the following property. Let $V\ge V_0$, and let $v$ be a random function in $\mathcal V$ with
+\[
+ \E\,\mathcal F(v)\ \le\ (1+\varepsilon)\,\kappa\,(V/\rho_2)^{(d-1)/d}\qquad\text{and}\qquad\P\Bigl(\Bigl|\int v-V\Bigr|\le\varepsilon V\Bigr)\ \ge\ 1-\varepsilon .
+\]
+Then with a probability of at least $1-\eta$ there is $z\in\R^d$ with $\int|v-\rho_21_{z+(V/\rho_2)^{1/d}\mathsf D}|\,dy\le\eta V$.
+\end{corollary}
+\begin{proof}
+Let $\eta'\in(0,1)$ be small, and let $\varepsilon'\le\eta'$ and $V_0'$ be numbers for $\eta'$ in Proposition~\ref{prop:shape}. For a small $q>0$ we use Proposition~\ref{prop:shape}~(a) with $\frac q2$ in place of $\eta$. So if $\varepsilon\le\frac q2$ and $V$ is large, then $\xi:=\mathcal F(v)/(\kappa(V/\rho_2)^{(d-1)/d})$ is at least $1-q$ if $|\int v-V|\le\varepsilon V$. Always $\xi\ge0$, and $\E\xi\le1+\varepsilon$. So the positive part of $\xi-(1-q)$ has a mean value of at most $\varepsilon+q+\P(|\int v-V|>\varepsilon V)\le2q$. By Markov's inequality $\xi\le1+(2q)^{1/2}$ with a probability of at least $1-(2q)^{1/2}$. If $q$ is small, depending on $\varepsilon'$, then this and $|\int v-V|\le\varepsilon V$ imply $\mathcal F(v)\le(1+\varepsilon')\kappa(\int v/\rho_2)^{(d-1)/d}$. So Proposition~\ref{prop:shape}~(b) gives a body with the volume $\int v/\rho_2$. If we replace it by the body with the volume $V/\rho_2$ and the same $z$, then the integral changes by at most $\varepsilon V$. So it is at most $(\eta'(1+\varepsilon)+\varepsilon)V\le\eta V$. If also $(2q)^{1/2}+\varepsilon\le\eta$, then the two events, the bound for $\xi$ and the one for $\int v$, hold together with a probability of at least $1-\eta$.
+\end{proof}
+
+\subsection{Trial densities}
+For the upper bound we need densities that are constant on small cubes, are equal to $\rho_2$ in the bulk, and stay away from $\rho_2$ in the layer around it.
+
+\begin{lemma}\label{lem:trial}
+For each $\eta>0$ there are $\varepsilon'\in(0,\rho_2)$, $\delta_1>0$, $\lambda_0$ and $C_\eta$ such that for all $0<\delta\le\delta_1$ and $\lambda\ge\lambda_0$ there is a function $v\in\mathcal V$ with the following properties.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item $v$ is constant on each cube $\delta(b+[0,1)^d)$, $b\in\Z^d$. Its value is $\rho_2$ or at most $\rho_2-\varepsilon'$.
+\item There are convex polytopes $D_1\subset D_2$ with $v=\rho_2$ on $D_1$ and $v=0$ outside of $D_2$. The normal vectors of their faces belong to a list of at most $C_\eta$ vectors that does not depend on $\delta$ and $\lambda$. We have $|D_2\setminus D_1|\le C_\eta\lambda^{d-1}$, and for each $w\ge0$ the points of $D_1$ at a distance of at most $w$ from the complement of $D_1$ have together a volume of at most $C_\eta\,w\,\lambda^{d-1}$.
+\item $|\int v-\rho_2\lambda^d|\le\eta\lambda^d$ and $\mathcal F(v)\le(1+\eta)\,\kappa\,\lambda^{d-1}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{A polytope.} Let $e_1,e_2,\dots$ be dense in the set of the unit vectors. Since $\tau$ is continuous, the sets $\{x:x\cdot e_i\le\tau(e_i)\text{ for }i\le p\}$ decrease for $p\to\infty$ to the closure of $\Omega$. Their intersections with a large sphere around $0$ are compact and decrease to the empty set, so they are empty for large $p$. Since the sets are convex and contain $0$, they are bounded for large $p$, and their volumes are as close to $|\Omega|$ as we like. Fix $p$, and leave out the $e_i$ that do not belong to a face. Let $P$ be this polytope, and let $F_i$ be its face with the normal vector $e_i$. The cones over the faces with the vertex $0$ fill $P$, and the distance of $0$ from the plane of $F_i$ is $\tau(e_i)$. So
+\[
+ \mathcal P(P)=\sum_i\tau(e_i)\,|F_i|=d\,|P| .
+\]
+For $P_1=|P|^{-1/d}P$ we get $|P_1|=1$ and $\mathcal P(P_1)=d\,|P|^{1/d}$, and this is as close to $\kappa$ as we like. Let $P_1=\{x:x\cdot e_i\le h_i\text{ for all }i\}$.
+
+\emph{Profiles.} Let $g_i$ be a non-increasing minimizer in \eqref{eq:tau} for $e=e_i$. For $\mathfrak m>0$ replace $g_i$ by $\rho_2$ on $(-\infty,-\mathfrak m]$ and by $0$ on $[\mathfrak m,\infty)$. The new function is non-increasing. The terms with $W$ do not become larger. In the double integral only pairs at a bounded distance from $\pm\mathfrak m$ can become larger, and since $g_i(s)\to\rho_2$ and $g_i(s)\to0$ for $s\to\mp\infty$, the change tends to $0$ for $\mathfrak m\to\infty$. So we can fix $\mathfrak m$ such that the new functions, which we call $g_i$ again, have in \eqref{eq:tau} the values $\tau_i\le\tau(e_i)+\eta'$, for a small $\eta'>0$.
+
+\emph{The density.} Let $v_0(y)=\min_ig_i(y\cdot e_i-\lambda h_i)$. So $v_0=\rho_2$ on the set $D_0$ of all $y$ with $y\cdot e_i-\lambda h_i\le-\mathfrak m$ for all $i$, and $v_0(y)=0$ if $y\cdot e_i-\lambda h_i\ge\mathfrak m$ for some $i$. The energy \eqref{eq:functional} is the integral over $y$ of
+\[
+ \mathsf w(y)=W(v_0(y))+\frac14\int J(h)\bigl(v_0(y)-v_0(y+h)\bigr)^2dh .
+\]
+Let $\mathfrak m'=\mathfrak m+\sqrt d$. If $\mathsf w(y)\ne0$, then $y\cdot e_i-\lambda h_i\le\mathfrak m'$ for all $i$, and $|y\cdot e_i-\lambda h_i|\le\mathfrak m'$ for at least one $i$. The set of all these $y$ for which the last bound holds for two different $i$ has a volume of at most $C_\eta\lambda^{d-2}$ for large $\lambda$, since two faces of $P_1$ are not parallel or have a positive distance, and $\mathsf w\le C$. If it holds for only one $i$, then $v_0(y')=g_i(y'\cdot e_i-\lambda h_i)$ at all points $y'$ at a distance of at most $\sqrt d$ from $y$. For a fixed value of $y\cdot e_i-\lambda h_i$ the set of these $y$ has an area of at most $\lambda^{d-1}|F_i|+C_\eta\lambda^{d-2}$, where now $F_i$ is the face of $P_1$. So
+\[
+ \mathcal F(v_0)\ \le\ \lambda^{d-1}\sum_i\tau_i|F_i|+C_\eta\lambda^{d-2}\ \le\ \lambda^{d-1}\Bigl(\mathcal P(P_1)+\eta'\sum_i|F_i|\Bigr)+C_\eta\lambda^{d-2} .
+\]
+We choose first $P$, then $\eta'$ and $\mathfrak m$, then $\lambda_0$, such that the right side is at most $(1+\frac\eta2)\kappa\lambda^{d-1}$. The integral of $v_0$ differs from $\rho_2\lambda^d$ by at most $C_\eta\lambda^{d-1}$.
+
+\emph{Small cubes.} Let $v=\rho_2$ on the cubes $\delta(b+[0,1)^d)$ that are contained in $D_0$, and on each other cube let $v$ be the smaller one of $\rho_2-\varepsilon'$ and the infimum of $v_0$ over this cube. This gives (a), and (b) with the sets $D_1$ and $D_2$ of all $y$ with $y\cdot e_i-\lambda h_i\le-\mathfrak m-\sqrt d$ for all $i$, and with $y\cdot e_i-\lambda h_i\le\mathfrak m$ for all $i$. (We take $\delta_1\le1$. So each of the cubes that meets $D_1$ is contained in $D_0$, and $v=\rho_2$ on $D_1$.) The vectors $e_i$ depend only on $\eta$. For the two volumes in (b) note that $D_1$ and $D_2$ are contained in a ball with the radius $C_\eta\lambda$. So the part of $D_2$ between two planes that are orthogonal to $e_i$ and have the distance $w$ has a volume of at most $C_\eta\,w\,\lambda^{d-1}$. A point of $D_2\setminus D_1$ lies in such a part with $w=2\mathfrak m+\sqrt d$ for some $i$, and a point of $D_1$ at a distance of at most $w$ from the complement of $D_1$ lies at a distance of at most $w$ from the plane $\{y\cdot e_i-\lambda h_i=-\mathfrak m-\sqrt d\}$ for some $i$. The function $v_0$ is the minimum of finitely many functions that are monotone in one direction and have there a total variation of $\rho_2$. So the integral of the oscillation of $v_0$ over the cubes is at most $C_\eta\delta\lambda^{d-1}$, and
+\[
+ \int|v-v_0|\ \le\ C_\eta\,(\delta+\varepsilon')\,\lambda^{d-1} .
+\]
+The double integral in \eqref{eq:functional} changes by at most $C\int|v-v_0|$. The set where $|v-v_0|>(\delta+\varepsilon')^{1/2}$ has a volume of at most $C_\eta(\delta+\varepsilon')^{1/2}\lambda^{d-1}$. Outside of a set with a volume of at most $C_\eta\lambda^{d-1}$ we have $v=v_0$. The function $W$ is bounded and uniformly continuous on $[0,\rho_2]$. So the integral of $|W(v)-W(v_0)|$ is at most $\eta''\lambda^{d-1}$ for each given $\eta''>0$, if $\delta$ and $\varepsilon'$ are small. The choice of $\delta_1$ and $\varepsilon'$ does not depend on $\lambda$. This gives (c), if $\lambda_0$ is large.
+\end{proof}
+
+\section{From a cluster to the functional}\label{sec:state}
+We use the method of \cite[Section~7]{Quantum}. We repeat the definitions and quote the lemmas that we need. New are Lemma~\ref{lem:exact} and Propositions~\ref{prop:compare} and \ref{prop:cluster}, where the price of the blocks is kept exactly. In this section distances are measured with the largest coordinate, except in $\varphi$ and in the hard core condition, and on a torus modulo its periods. The torus is always so large that kernels like $J$ are defined on it without ambiguity, as in \cite[Section~2]{Quantum}.
+
+\subsection{Blocks}\label{sec:blocks}
+Let $1/\delta$ be an integer, $l=\delta/\gamma\ge\max(2,r)$ and $L=\nu l$ with an integer $\nu$, and let $\mathbb T=(\R/L\Z)^d$. The \emph{blocks} are the cubes $Q_b=l(b+[0,1)^d)$ with $b\in\B:=(\Z/\nu\Z)^d$. A \emph{state} on $\mathbb T$ is a density matrix on the bosonic or fermionic Fock space of $\mathbb T$ that commutes with the number of particles and vanishes on all configurations in which two particles have a distance of less than $1$. Let $X$ be the configuration of the positions of the particles. It is random with a law that is given by the state, and $\P$ and $\E$ refer to this law. Let $X_b=X\cap Q_b$ and $n_b=|X_b|/(l+r)^d$. So $0\le n_b\le\rho_{\rm cp}$.
+
+Let $H$ be the Hamiltonian \eqref{eq:H} on $\mathbb T$ for all numbers of particles. For a state $\omega$ with finite kinetic energy let $\mathcal E_\mu(\omega)=\Tr\omega(H-\mu N)$. (This is the number $\mathcal F(\omega)$ of \cite{Quantum}.) Its lowest value is $-L^dp_L(\mu)$, and $p_L(\mu)$ tends for $L\to\infty$ to the pressure $p_\gamma(\mu)$. By \cite[Theorem~1.3]{Quantum} $p_\gamma(\mu)=0$ for $\mu\le\mu_\gamma$ and $p_\gamma(\mu)>0$ for $\mu>\mu_\gamma$.
+
+Let $\mathcal T_b(\omega)$ be the kinetic energy of $\omega$ in the block $b$. There is no condition at the boundary of the block. Let $\Phi(b,b')$ be the energy of $\varphi$ between $X_b$ and $X_{b'}$ for $b\ne b'$, $\Phi(X_b)$ the energy of $\varphi$ in $X_b$, and $\Phi(b,b)=2\Phi(X_b)$. For the attraction let
+\[
+ \mathbf K(b,b')=\sum_{x\in X_b,\,y\in X_{b'},\,x\ne y}\gamma^dJ(\gamma(x-y)),\qquad j_k=\delta^d\iint_{[0,1]^{2d}}J(\delta(k+s-s'))\,ds\,ds' .
+\]
+So the potential energy is $\frac12\sum_{b,b'}(\Phi(b,b')-\mathbf K(b,b'))$, we have $j_k=j_{-k}\ge0$ and $\sum_kj_k=\alpha$, and $j_k=0$ for $|k|>D_\delta:=\delta^{-1}+1$. By \cite[(2.3)]{Quantum}
+\begin{equation}\label{eq:block}
+ \bigl|\mathbf K(b,b')-l^dj_{b-b'}n_bn_{b'}\bigr|\ \le\ \beta_{b-b'}\,l^d,\qquad\sum_k\beta_k\le\epsilon_1,
+\end{equation}
+with numbers $\beta_k$ that do not depend on the configuration. This holds also if $X_b$ and $X_{b'}$ belong to different states.
+
+\paragraph{Blocks and the functional.} Let $a_b\in[0,\rho_2]$ for $b\in\Z^d$, let only finitely many of these numbers be different from $0$, and let $v(y)=a_b$ for $y\in\delta(b+[0,1)^d)$. Then
+\begin{equation}\label{eq:blockF}
+ \mathcal F(v)=\delta^d\sum_b\Bigl[W(a_b)+\frac14\sum_kj_k(a_b-a_{b+k})^2\Bigr],
+\end{equation}
+since the integral of $J(y-y')$ over the cubes of $b$ and $b'$ is $\delta^dj_{b-b'}$.
+
+\paragraph{The order of the constants.} Let $\varepsilon\in(0,\frac18)$ be an accuracy. First we choose a small number $n_*>0$ (for Lemma~\ref{lem:exact}) and a large integer $M$ (for \eqref{eq:cheapcut}), depending on $\varepsilon$, then $|\mu-\mu_*|$ and $\delta$, then two small numbers $\eta_{\rm f}$ and $\kappa_1$ (for the false labels), then $\gamma$, and at the end $\nu$. If we say that first $\delta$ and then $\gamma$ are small enough, then $\eta_{\rm f}$ and $\kappa_1$ are chosen between them. The numbers $c_\varepsilon,C_\varepsilon>0$ may depend on $\varepsilon$, $n_*$ and $M$, and $C_\delta$ may depend also on $\delta$. We write $\epsilon_1$ for numbers that do not depend on $\nu$ and on the state, and that are, for given $\varepsilon$, $n_*$ and $M$, as small as we like if first $|\mu-\mu_*|$ and $\delta$ and then $\gamma$ are small. We write $\epsilon_\nu$ for numbers that do not depend on the state and tend to $0$ for $\nu\to\infty$ if all other parameters are fixed. In \cite{Quantum} $n_*$ is a fixed number, and the factor $\varepsilon$ in \eqref{eq:cheapcut} below is $\frac14$. But $n_*$ and this factor can be replaced by any smaller positive numbers \cite[Remark~7.15]{Quantum}.
+
+\subsection{The dense domains of a state}
+Let $\omega$ be a state on $\mathbb T$ with finite kinetic energy that is invariant under translations. In \cite{Quantum} its dense domains are found with random labels. Let $\zeta=\frac{\rho_2}{16}$ and $\xi=\frac14\min(\zeta,n_*)$, and let
+\[
+ \tilde m_b=\gamma^d\sum_{x\in X}\mathsf J\bigl(\gamma x-\delta(b+\tfrac12(1,\dots,1))\bigr)
+\]
+be an average of the density. Here $\mathsf J$ is a smooth function with $0\le\mathsf J\le\sup J_0$, $\int\mathsf J=1$ and support in $[-2,2]^d$ that is close to $J_0$ in the mean. It is chosen as in \cite[(7.1)]{Quantum} for the present number $\xi$, so it depends only on $\varepsilon$ and $n_*$. Let
+\[
+ \mathsf Z=\{b:\tilde m_b>\rho_2-\tfrac\zeta2\}\qquad\text{and}\qquad u=\P(0\in\mathsf Z) .
+\]
+
+\emph{Labels.} Given $X$, each block has a label $g_b\in\{0,1\}$, where $1$ stands for ``dense'', and the labels are independent. The probability of $g_b=1$ is $\pi_1(\tilde m_b)$, where $\pi_1$ is the smooth function of \cite[Lemma~7.1]{Quantum} for the present number $\xi$. (The bound for its derivative in this lemma is needed for Proposition~\ref{prop:quoted}~(f).) This probability is \emph{equal to} $0$ for $\tilde m_b\le3\xi$, at most $e^{-B}$ for $\tilde m_b\le\rho_2-2\zeta$, and at least $1-e^{-B}$ for $\tilde m_b\ge\rho_2-\zeta$, where $B=\gamma^{-d-1/2}$. The label $1$ is called \emph{false} in the second case, and the label $0$ in the third one. From now on $\P$ and $\E$ refer to $X$ and the labels together.
+
+\emph{Walls.} Let $R=(M+2)D_\delta$. We consider the set of all blocks that have a block with the label $0$ at a distance of at most $R$. Its connected components are the \emph{walls}. (Connected means connected by steps between neighbors. Two blocks are neighbors if they have the distance $1$, also if they touch only at a corner.) A wall is \emph{visible} if its diameter is larger than $\mathsf N$. Here $\mathsf N$ is the smallest number $n\in\{1,\dots,\nu_*\}$, $\nu_*=\lfloor\nu/8\rfloor$, with
+\[
+ \P\bigl(0\text{ belongs to a wall with a diameter larger than }n,\text{ and }\tilde m_0\ge\xi\bigr)\ \ge\ u\,e^{-\kappa_1Bn} ,
+\]
+and $\mathsf N=\nu_*$ if there is no such number. So $\mathsf N$ is not random. It is determined by the joint law of $X$ and the labels. Let $\Gamma$ be the union of the visible walls, $A=\B\setminus\Gamma$,
+\[
+ \Gamma_+=\{b\in\Gamma:\tilde m_b\ge\xi\}\qquad\text{and}\qquad\sigma_+=\P(0\in\Gamma_+) .
+\]
+For $b\in\Gamma$ let $\mathsf d(b)$ be the distance of $b$ from $A$, and $\mathsf d(b)=\infty$ if $A=\emptyset$. By \cite[Lemma~7.5~(a)]{Quantum}
+\begin{equation}\label{eq:nearA}
+ \text{if }b\in\Gamma\text{ and }\mathsf d(b)\le R,\text{ then }g_b=1,\ \tilde m_b>3\xi\text{ and }b\in\Gamma_+ .
+\end{equation}
+
+\emph{Cuts.} For each connected set $\mathsf w$ with a diameter larger than $\mathsf N$ let $j(\mathsf w)\in\{2,\dots,M-1\}$ be the smallest number that is possible in \cite[Lemma~7.8]{Quantum}, with $\varepsilon$ in place of the factor $\frac14$, and with one fixed value of the constant $C_\delta$ of this lemma. It depends only on the set $\mathsf w$ and on the law of $\omega$, and by the translation invariance it is the same for all translations of $\mathsf w$. The \emph{dense domains} are
+\[
+ \hat A=A\cup\bigcup_{\mathsf w}\{b\in\mathsf w:\mathsf d(b)\le j(\mathsf w)D_\delta\},\qquad\text{and}\qquad\hat A_0=\B\setminus\hat A,\qquad\theta=\P(0\in\hat A).
+\]
+Here and in the following unions $\mathsf w$ runs over the visible walls.
+Let $\Pi=(\hat A_0,\hat A)$ be this partition of $\B$ as an ordered pair, in which one of the sets may be empty. The blocks at the two sides of the cuts, and those that are farther from the dense domains, are
+\begin{align*}
+ \mathsf L&=\bigcup_{\mathsf w}\bigl\{b\in\mathsf w:(j(\mathsf w)-1)D_\delta<\mathsf d(b)\le(j(\mathsf w)+1)D_\delta\bigr\},\\
+ \mathsf B&=\bigcup_{\mathsf w}\bigl\{b\in\mathsf w:\mathsf d(b)>(j(\mathsf w)+1)D_\delta\bigr\} .
+\end{align*}
+
+\emph{Payments.} With $c_4=\min(\frac14|\mu_*|,\,c_W\min(n_*,1))$ as in \cite[(7.2)]{Quantum}, but with the number $n_*$ from above, let
+\[
+ z_b=c_4\min\bigl\{n_b,(n_b-\rho_2)^2\bigr\}+\frac14\sum_kj_k(n_b-n_{b+k})^2 .
+\]
+By \cite[Lemma~7.3~(c) and (7.3)]{Quantum}
+\begin{gather}
+ z_b\ge c_\varepsilon\,n_b\ \text{ if }b\notin\mathsf Z,\qquad\text{and}\qquad z_b\ge c_\varepsilon\ \text{ if in addition }n_b\ge n_*,\label{eq:pay}\\
+ \mathcal E_\mu(\omega)\ \ge\ l^d\nu^d\bigl(\tfrac12\E z_0-\epsilon_1u\bigr) .\label{eq:relative}
+\end{gather}
+From now on let
+\begin{equation}\label{eq:little}
+ u>0\qquad\text{and}\qquad\mathcal E_\mu(\omega)\ \le\ s_1\,l^d\,u\,\nu^d\qquad\text{with }0\le s_1\le1,
+\end{equation}
+where $s_1$ is a small number that is chosen together with $|\mu-\mu_*|$ and $\delta$, and let $\epsilon_3$ stand for numbers of the form $\epsilon_1+C_\varepsilon s_1$.
+
+\begin{proposition}[Results of \cite{Quantum}]\label{prop:quoted}
+Let first $s_1$, $|\mu-\mu_*|$ and $\delta$, then $\eta_{\rm f}$, then $\kappa_1$ and then $\gamma$ be small enough, each depending on the numbers before it, and let $\nu$ be large. How large it has to be does not depend on $\omega$. Then the following holds for each translation invariant state $\omega$ with \eqref{eq:little}, with the same partition $\Pi$ in all parts.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item \cite[Lemma~7.4]{Quantum} $\E[n_0;0\notin\mathsf Z]\le\epsilon_3u$ and $\E[(n_0-\rho_2)^2;0\in\mathsf Z]\le\epsilon_3u$.
+\item \cite[Lemma~7.9]{Quantum} $\frac u2\le\theta\le2u$ and $\E[(n_0-\rho_2)^2;0\in\hat A]\le\epsilon_3\theta$. If $b\in\hat A$, $b'\in\hat A_0$ and $|b-b'|\le D_\delta$, then $b,b'\in\mathsf L\subset\Gamma_+$.
+\item \cite[Lemma~7.8]{Quantum} Let $\mathsf f$ be the sum over the visible walls $\mathsf w$ of the numbers of the false labels at a distance of at most $R$ from $\mathsf w$. Then
+\begin{equation}\label{eq:cheapcut}
+ \alpha\,\E\sum_{b\in\mathsf L}(n_b-\rho_2)^2\ \le\ \varepsilon\,\E\sum_{b\in\mathsf B}z_b+C_\delta\,\E\,\mathsf f .
+\end{equation}
+\item \cite[Lemma~7.6]{Quantum} $\E\sum_{b\in\mathsf B}z_b\ge c_\varepsilon\,\sigma_+\nu^d-C_\delta\,\E\,\mathsf f$.
+\item \cite[Lemma~7.7]{Quantum} $\E\,\mathsf f\le\eta_{\rm f}\,\sigma_+\nu^d+\epsilon_\nu\,u\,\nu^d$.
+\item \cite[Lemma~7.10]{Quantum} There are states $\omega_\Pi$ on $\mathbb T$ whose configurations have the conditional laws of $X$ for given $\Pi$, such that $\mathcal E_\mu(\omega)\ge\sum_\Pi\P(\Pi)\,\mathcal E_\mu(\omega_\Pi)-C_\delta\,\gamma\,l^d\sigma_+\nu^d$.
+\item \cite[Proposition~7.12]{Quantum} Let
+\[
+ \mathcal G=\E\Bigl[\sum_{b\in\hat A}\bigl(\mathcal T_b(\omega_\Pi)-\mu|X_b|\bigr)+\frac12\sum_{b,b'\in\hat A}\bigl(\Phi(b,b')-\mathbf K(b,b')\bigr)-l^d\!\!\sum_{b\in\hat A,\,b'\in\hat A_0}\!j_{b-b'}\bigl(\rho_2n_b-\tfrac12\rho_2^2\bigr)\Bigr] .
+\]
+Then $-\theta L^dp_L(\mu)\le\mathcal G+C\,\epsilon_3^{1/2}\,l^d\sigma_+\nu^d$.
+\end{enumerate}
+\end{proposition}
+For (c) one sums \cite[Lemma~7.8]{Quantum} over all visible walls. For (d) note that $\mathsf B$ contains all blocks of a visible wall with $\mathsf d(b)>(M+1)D_\delta$. The number $\mathcal G$ is the energy of the dense domains, if they see the density $\rho_2$ behind the cuts. In the proof of (g) the torus is filled with the dense domains of independent copies of $\omega$. This is a state on $\mathbb T$, so its energy is at least $-L^dp_L(\mu)$.
+
+\subsection{The exact price}
+Let $\bar n_b=\min(n_b,\rho_2)$. We need the following form of \cite[Lemma~7.2]{Quantum}.
+
+\begin{lemma}\label{lem:exact}
+If $n_*$ is small, depending on $\varepsilon$, then the following holds for small $|\mu-\mu_*|$ and $\delta$ and then small $\gamma$. Let $\omega'$ be a state on $\mathbb T$ with finite kinetic energy, and let $\mathsf S\subset\B$. Then
+\begin{multline*}
+ \sum_{b\in\mathsf S}\mathcal T_b(\omega')+\E\Bigl[\sum_{b\in\mathsf S}\bigl(\Phi(X_b)-\mu|X_b|\bigr)-\frac12\sum_{b,b'\in\mathsf S}\mathbf K(b,b')\Bigr]
+ \ \ge\ l^d\,\E\sum_{b\in\mathsf S}\Bigl[(1-2\varepsilon)W(\bar n_b)\\
+ +\varepsilon\,c_4\min\bigl\{n_b,(n_b-\rho_2)^2\bigr\}+\frac14\sum_{k:\,b+k\in\mathsf S}j_k(n_b-n_{b+k})^2+\frac12\sum_{k:\,b+k\notin\mathsf S}j_kn_b^2-\epsilon_1\,1_{n_b\ge n_*}\Bigr] .
+\end{multline*}
+\end{lemma}
+\begin{proof}
+The first part of the proof of \cite[Lemma~7.2]{Quantum} treats the pairs of blocks. Since $\mathbf K(b,b')\le l^dj_{b-b'}n_bn_{b'}+C\beta_{b-b'}l^dn_b$ and $-nn'=-\frac12n^2-\frac12n'^2+\frac12(n-n')^2$, it gives the two sums over $k$ and the term $-\frac\alpha2n_b^2-\epsilon_{\rm p}n_b$ for each block, where $\epsilon_{\rm p}$ is a fixed number of the type $\epsilon_1$. So we have to show for each block
+\begin{equation}\label{eq:oneblock}
+ \mathcal T_b(\omega')+\E\bigl[\Phi(X_b)-\mu|X_b|\bigr]\ \ge\ l^d\,\E\Bigl[\frac\alpha2n_b^2+\epsilon_{\rm p}n_b+Y(n_b)-\epsilon_1\,1_{n_b\ge n_*}\Bigr]
+\end{equation}
+with $Y(n)=(1-2\varepsilon)W(\min(n,\rho_2))+\varepsilon c_4\min\{n,(n-\rho_2)^2\}$. In \cite{Quantum} this is shown for $Y(n)=c_4\min\{n,(n-\rho_2)^2\}$. So it is enough to prove it for $Y(n)=(1-\varepsilon)W(\min(n,\rho_2))$. Then we take the mean value of the two inequalities with the weights $\varepsilon$ and $1-\varepsilon$. We restrict $\omega'$ to the Fock space of the block $b$. The restriction commutes with the number of particles in $b$, and there is no condition at the boundary of $b$. So both sides of \eqref{eq:oneblock} are sums over the parts of the restriction with fixed numbers of particles, and we may assume that this number is fixed.
+
+\emph{Few particles.} Let $n_b<n_*$. This is the case in which we know nothing about the energy of $\varphi$ and the kinetic energy, except that they are not negative. The function $a$ is convex with $a(0)=0$ and $a(\rho)/\rho\to0$ for $\rho\to0$ \cite[Section~1.2]{Quantum}. So $0\le a(n_b)\le\frac{a(n_*)}{n_*}\,n_b$, and we choose $n_*\le\min(\frac{|\mu_*|}{4\alpha},\frac{\rho_2}2)$ such that $\frac{a(n_*)}{n_*}\le\frac\varepsilon4|\mu_*|$. Since $\mu<0$ and $|X_b|\ge l^dn_b$,
+\[
+ -\mu|X_b|-l^d\Bigl[\frac\alpha2n_b^2+\epsilon_{\rm p}n_b\Bigr]\ \ge\ l^d\bigl[W(n_b)-a(n_b)-(\epsilon_{\rm p}+|\mu-\mu_*|)\,n_b\bigr]\ \ge\ l^d\Bigl[W(n_b)-\frac\varepsilon2|\mu_*|\,n_b\Bigr]
+\]
+for small $\epsilon_{\rm p}$ and $|\mu-\mu_*|$. Moreover $W(n_b)\ge|\mu_*|n_b-\frac\alpha2n_b^2\ge\frac12|\mu_*|n_b$. So the right side is at least $(1-\varepsilon)\,l^dW(n_b)$.
+
+\emph{The other blocks.} Let $n_b\ge n_*$. If $n_b>\rho_2$, then $W(\min(n_b,\rho_2))=0$, and \eqref{eq:oneblock} follows from the inequality of \cite{Quantum}. Let $n_*\le n_b\le\rho_2$. We use \cite[Lemma~2.1]{Quantum} for a corridor with the width $1$ at the boundary of the block, as in the proof of \cite[Lemma~2.2~(a)]{Quantum}. It gives a state on $Q_b$ with the condition of Dirichlet at the boundary, in which at most $Cl^{d-1}$ particles have been taken out, and the kinetic energy has increased by at most $Cl^{d-1}$. Since $\varphi\ge0$, the energy of $\varphi$ has not increased. Copies of this state in the middle of disjoint cubes with the side $l+r$ do not interact. So
+\[
+ \mathcal T_b(\omega')+\E\,\Phi(X_b)\ \ge\ (l+r)^d\,\E\,a(n_b')-Cl^{d-1}\qquad\text{with }n_b-\frac Cl\le n_b'\le n_b .
+\]
+The function $a$ is convex, lower semicontinuous and finite on $[0,\rho_2]$. So it is uniformly continuous there, and the right side is at least $l^d(a(n_b)-\epsilon_1)$, since $a\ge0$. Finally $-\mu|X_b|\ge-\mu\,l^dn_b\ge l^d(-\mu_*n_b-\epsilon_1)$, and $a(n_b)-\mu_*n_b=W(n_b)+\frac\alpha2n_b^2$. Since $n_b\le C$, the term $\epsilon_{\rm p}n_b$ in \eqref{eq:oneblock} is for these blocks a part of the error $\epsilon_1$.
+\end{proof}
+
+We compare now a state with its dense domains and keep the price of all other blocks. Let
+\begin{equation}\label{eq:nhat}
+ \hat n_b=\rho_2\ \text{ for }b\in\hat A,\qquad\hat n_b=\bar n_b=\min(n_b,\rho_2)\ \text{ for }b\in\hat A_0 .
+\end{equation}
+
+\begin{proposition}\label{prop:compare}
+Let $n_*$ be as in Lemma~\ref{lem:exact}. If first $s_1$, $|\mu-\mu_*|$ and $\delta$ and then $\gamma$ are small enough, and if $\nu$ is large, then for each translation invariant state $\omega$ with \eqref{eq:little}
+\[
+ \mathcal E_\mu(\omega)+\theta L^dp_L(\mu)\ \ge\ (1-2\varepsilon)\,l^d\,\E\sum_{b\in\B}\Bigl[W(\hat n_b)+\frac14\sum_kj_k(\hat n_b-\hat n_{b+k})^2\Bigr]-\epsilon_\nu\,l^d\,u\,\nu^d .
+\]
+\end{proposition}
+\begin{proof}
+We use Proposition~\ref{prop:quoted}~(f) and consider $\omega_\Pi$ for a fixed $\Pi$. We leave out the energy of $\varphi$ between a block of $\hat A_0$ and another block, which is not negative. For the pairs of blocks in $\hat A$ we keep the exact energy.
+
+\emph{The pairs at the cut.} Let $b\in\hat A$, $b'\in\hat A_0$ and $|b-b'|\le D_\delta$. By \eqref{eq:block} and the identity $nn'=(\rho_2n-\frac12\rho_2^2)+\frac12n'^2-\frac12(n'-\rho_2)^2+(n-\rho_2)(n'-\rho_2)$
+\begin{equation}\label{eq:cutpair}
+ -\mathbf K(b,b')\ \ge\ l^dj_{b-b'}\Bigl[-\bigl(\rho_2n_b-\tfrac12\rho_2^2\bigr)-\tfrac12n_{b'}^2+\tfrac12(n_{b'}-\rho_2)^2-(n_b-\rho_2)(n_{b'}-\rho_2)\Bigr]-\beta_{b-b'}l^d .
+\end{equation}
+The first term belongs to $\mathcal G$. For the blocks of $\hat A_0$ we use Lemma~\ref{lem:exact} with $\omega'=\omega_\Pi$ and $\mathsf S=\hat A_0$. There the block $b'$ has the term $\frac12j_kn_{b'}^2$ for each $k$ with $b'+k\in\hat A$. It cancels the second term in \eqref{eq:cutpair}. \emph{If $n_{b'}\le\rho_2$, then the third term is the one that the pair has in the functional when the density in $b$ is replaced by $\rho_2$.} If $n_{b'}>\rho_2$, then $\hat n_b=\hat n_{b'}=\rho_2$, so the pair has the term $0$ in the functional, and the third term is not negative. The sum of the absolute values of the last terms over all pairs is at most $\frac\alpha2l^d\sum_{b\in\mathsf L}(n_b-\rho_2)^2$ by Proposition~\ref{prop:quoted}~(b). The errors $\beta_{b-b'}l^d$ have a sum of at most $\epsilon_1l^d|\Gamma_+|$.
+
+\emph{The functional.} The numbers $\hat n$ satisfy
+\begin{multline*}
+ \sum_{b\in\B}\Bigl[W(\hat n_b)+\frac14\sum_kj_k(\hat n_b-\hat n_{b+k})^2\Bigr]\\
+ =\sum_{b\in\hat A_0}\Bigl[W(\bar n_b)+\frac14\sum_{k:\,b+k\in\hat A_0}j_k(\bar n_b-\bar n_{b+k})^2+\frac12\sum_{k:\,b+k\in\hat A}j_k(\bar n_b-\rho_2)^2\Bigr] ,
+\end{multline*}
+since $W(\rho_2)=0$. We have $|\bar n_b-\bar n_{b'}|\le|n_b-n_{b'}|$ and $|\bar n_b-\rho_2|\le|n_b-\rho_2|$. So the terms that we have collected are at least $(1-2\varepsilon)$ times this sum, and there is something left: for each $b\in\hat A_0$ the part $\varepsilon$ of $c_4\min\{n_b,(n_b-\rho_2)^2\}+\frac14\sum_{k:\,b+k\in\hat A_0}j_k(n_b-n_{b+k})^2$. For $b\in\mathsf B$ all blocks at a distance of at most $D_\delta$ are in $\hat A_0$ by Proposition~\ref{prop:quoted}~(b), so this is $\varepsilon z_b$.
+
+\emph{The errors.} There is also the error $\epsilon_11_{n_b\ge n_*}$ for the blocks of $\hat A_0$. If $b\in\hat A_0\setminus\Gamma_+$, then $\tilde m_b<\xi$, so $b\notin\mathsf Z$, and $\mathsf d(b)>R$ by \eqref{eq:nearA}, so $b\in\mathsf B$. By \eqref{eq:pay} the error is at most $\frac\varepsilon8z_b$, if $\epsilon_1$ is small enough. The blocks of $\Gamma_+$ give at most $\epsilon_1|\Gamma_+|$. We take the mean value over $\Pi$ and use \eqref{eq:cheapcut}. So
+\begin{multline*}
+ \mathcal E_\mu(\omega)\ \ge\ \mathcal G+(1-2\varepsilon)\,l^d\,\E\sum_{b\in\B}\Bigl[W(\hat n_b)+\frac14\sum_kj_k(\hat n_b-\hat n_{b+k})^2\Bigr]\\
+ +l^d\Bigl[\Bigl(\varepsilon-\frac\varepsilon2-\frac\varepsilon8\Bigr)\E\sum_{b\in\mathsf B}z_b-C_\delta\,\E\,\mathsf f-(\epsilon_1+C_\delta\gamma)\,\sigma_+\nu^d\Bigr] .
+\end{multline*}
+By Proposition~\ref{prop:quoted}~(d), (e) and (g)
+\begin{multline*}
+ \mathcal E_\mu(\omega)+\theta L^dp_L(\mu)\ \ge\ (1-2\varepsilon)\,l^d\,\E\sum_{b\in\B}\Bigl[W(\hat n_b)+\frac14\sum_kj_k(\hat n_b-\hat n_{b+k})^2\Bigr]\\
+ +l^d\bigl(\tfrac\varepsilon4c_\varepsilon-C_\delta\eta_{\rm f}-\epsilon_1-C_\delta\gamma-C\epsilon_3^{1/2}\bigr)\sigma_+\nu^d-\epsilon_\nu\,l^du\,\nu^d .
+\end{multline*}
+The bracket is not negative if first $s_1$, $|\mu-\mu_*|$ and $\delta$, then $\eta_{\rm f}$, then $\kappa_1$ and then $\gamma$ are small enough.
+\end{proof}
+
+\subsection{Clusters}
+We write $s(N)=E(N)-\mu_\gamma N$. For $v\in\mathcal V$ and $h>0$ let $v^h(y)=h^{-d}\int_{[-h/2,h/2)^d}v(y+y')\,dy'$ be the average over cubes with side $h$.
+
+\begin{proposition}[From a cluster to the functional]\label{prop:cluster}
+For all $\varepsilon\in(0,1)$ and $h>0$ there are $\gamma_0,V_0>0$ with the following property. Let $0<\gamma\le\gamma_0$ and $N\ge V_0\gamma^{-d}$, and take a state of $N$ particles in $\R^d$ in which all particles lie in a fixed cube. Let its energy be $\mu_\gamma N+s$ with $s\le s(N)+N^{(d-1)/d}/\gamma$. Then there are on one probability space a random set $X\subset\R^d$ and a random function $v\in\mathcal V$ such that $X$ has the law of the positions of the particles, shifted by a random vector, and
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item $\E\,\mathcal F(v)\le(1+\varepsilon)\,\gamma^d\,s$,
+\item $\E\int_{\R^d}|\rho_X(y)-v^h(y)|\,dy\le\varepsilon\,\gamma^dN$, where $\rho_X$ is the averaged density \eqref{eq:averaged}. In particular $\E\,|\int v-\gamma^dN|\le\varepsilon\,\gamma^dN$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+It is enough to prove this with $1+6\varepsilon$ in (a) and for $\varepsilon<\frac18$. We put the cluster on the torus $\mathbb T$ with a large $\nu$, and let $\omega$ be the mean over all translations. So $\omega$ is a translation invariant state, and for $\mu=\mu_\gamma$ we have $\mathcal E_\mu(\omega)=s$. We choose $n_*$ and $M$, then $s_1$ and $\delta$, and then $\gamma_0$, such that Propositions~\ref{prop:quoted} and \ref{prop:compare} hold for $\gamma\le\gamma_0$ and $\mu=\mu_\gamma$. This is possible, since $\mu_\gamma\to\mu_*$ for $\gamma\to0$. Then we choose $V_0$. In the following $\gamma$, $N$ and the state of the cluster are fixed, and $\nu\to\infty$.
+
+\emph{The condition \eqref{eq:little}.} By \eqref{eq:bounds} $0<s(N)\le s\le CN^{(d-1)/d}/\gamma\le CV_0^{-1/d}N$. By \eqref{eq:pay} and \eqref{eq:relative}
+\[
+ N=(l+r)^d\nu^d\,\E n_0\ \le\ C_\varepsilon\,l^d\nu^d\,(u+\E z_0)\ \le\ C_\varepsilon\,(l^du\,\nu^d+s) .
+\]
+For large $V_0$ we have $C_\varepsilon s\le\frac N2$, so $N\le2C_\varepsilon l^du\,\nu^d$. Hence $u>0$ and $s\le CV_0^{-1/d}\,2C_\varepsilon\,l^du\,\nu^d$, and this is \eqref{eq:little} if $V_0$ is large. On the other hand each particle contributes at most $C\gamma^d\delta^{-d}=Cl^{-d}$ to $\sum_b\tilde m_b$, and $\tilde m_b\ge\frac{\rho_2}2$ for $b\in\mathsf Z$. So
+\begin{equation}\label{eq:umass}
+ u\,\nu^d=\E|\mathsf Z|\ \le\ C\,\frac N{l^d} .
+\end{equation}
+
+\emph{The energy.} We have $\theta L^d\le2u\,l^d\nu^d\le CN$ and $p_L(\mu_\gamma)\to p_\gamma(\mu_\gamma)=0$ for $\nu\to\infty$. So the second term on the left side of Proposition~\ref{prop:compare} tends to $0$, and so does the last term on the right side. Since $s\ge s(N)>0$, we get for large $\nu$
+\begin{equation}\label{eq:energyblocks}
+ l^d\,\E\sum_{b\in\B}\Bigl[W(\hat n_b)+\frac14\sum_kj_k(\hat n_b-\hat n_{b+k})^2\Bigr]\ \le\ \frac{1+\varepsilon}{1-2\varepsilon}\,s\ \le\ (1+6\varepsilon)\,s .
+\end{equation}
+
+\emph{From the torus to $\R^d$.} The particles of the cluster lie in a fixed cube, and on the torus they lie in the shifted image of this cube. Let $\mathsf C$ be a cube of blocks that is determined by the shift and contains all blocks at a distance of at most $2D_\delta$ from a block that meets this image. So $\mathsf C$ contains all blocks with a particle and all blocks with $\tilde m_b>0$. We can choose it with a side of at most $\nu_0$, where $\nu_0$ does not depend on $\nu$. For large $\nu$ the set $\B\setminus\mathsf C$ is connected and has a diameter larger than $\frac\nu8$, and all its blocks have the label $0$. So it lies in one visible wall. Hence $A\subset\mathsf C$, and by \eqref{eq:nearA} all blocks of $\Gamma$ with $\mathsf d(b)\le R$ are in $\mathsf C$, since they have $\tilde m_b>3\xi$. So $\hat A\subset\mathsf C$, and $\hat n_b=0$ for $b\notin\mathsf C$. For large $\nu$ we can cut the torus open outside of the blocks at a distance of at most $D_\delta$ from $\mathsf C$. So we regard $\mathsf C$ as a cube in $\Z^d$ and $X$ as a subset of $\R^d$, such that the shifted image of the fixed cube is a cube in $\R^d$. Then $X$ is the configuration of the cluster, shifted by a random vector. Let
+\[
+ v(y)=\hat n_b\ \text{ for }y\in\delta(b+[0,1)^d),\qquad b\in\Z^d .
+\]
+By \eqref{eq:blockF} $\gamma^{-d}\mathcal F(v)$ is the sum in \eqref{eq:energyblocks} with its factor $l^d$. This gives (a).
+
+\emph{The density.} Let $n'(y)=|X_b|/l^d$ for $y\in\delta(b+[0,1)^d)$. If a point is moved by at most $\delta$ in each coordinate, then the function $h^{-d}1_{[-h/2,h/2)^d}$ around it changes in $L^1$ by at most $2d\,\delta/h$. So $\int|\rho_X-(n')^h|\le2d\,\frac\delta h\gamma^dN$. Moreover
+\[
+ \int|(n')^h-v^h|\ \le\ \int|n'-v|\ \le\ \delta^d\sum_b|n_b-\hat n_b|+C\,\frac rl\,\gamma^dN .
+\]
+For $b\in\hat A$ we have $|n_b-\hat n_b|=|n_b-\rho_2|$. For $b\in\hat A_0$ this number is at most $|n_b-\rho_2|$ if $b\in\mathsf Z$, and at most $n_b$ if $b\notin\mathsf Z$. So by Proposition~\ref{prop:quoted}~(a) and (b), the Cauchy--Schwarz inequality and \eqref{eq:umass}
+\[
+ \delta^d\,\E\sum_b|n_b-\hat n_b|\ \le\ \delta^d\nu^d\bigl[\epsilon_3^{1/2}\theta+\epsilon_3^{1/2}u+\epsilon_3u\bigr]\ \le\ C\,\epsilon_3^{1/2}\,\delta^du\,\nu^d\ \le\ C\,\epsilon_3^{1/2}\,\gamma^dN .
+\]
+If $\delta$ is small, depending on $h$, too, and then $\gamma$, and if $s_1$ is small, then all these errors together are at most $\varepsilon\gamma^dN$. This is the first claim in (b). The second one follows, since $\int\rho_X=\gamma^dN$ and $\int v^h=\int v$.
+\end{proof}
+
+\section{Proof of the theorems}\label{sec:proofs}
+As before $s(N)=E(N)-\mu_\gamma N$, and we put $E(0)=s(0)=0$. We have $s(N+N')\le s(N)+s(N')$, since two clusters can be far from each other.
+
+\subsection{The lower bound for the energy}
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:surface}]
+Let $\varepsilon\in(0,1)$ be small. We use Proposition~\ref{prop:cluster} with $h=1$ and Proposition~\ref{prop:shape}~(a) with $\eta=\varepsilon$. Let $N\ge V_0\gamma^{-d}$ with a large $V_0$, and $V=\gamma^dN$. There are normalized wave functions of $N$ particles with bounded supports whose energies are as close to $E(N)$ as we like. So let $s>s(N)$ be close to $s(N)$, and let $v$ be the random function of Proposition~\ref{prop:cluster}. With a probability of at least $1-\varepsilon^{1/2}$ we have $\int v\ge(1-\varepsilon^{1/2})V$, and then $\mathcal F(v)\ge(1-\varepsilon)\kappa((1-\varepsilon^{1/2})V/\rho_2)^{(d-1)/d}$ if $V_0$ is large. Since $\mathcal F\ge0$,
+\[
+ (1+\varepsilon)\,\gamma^ds\ \ge\ \E\,\mathcal F(v)\ \ge\ (1-\varepsilon^{1/2})^2(1-\varepsilon)\,\kappa\,\Bigl(\frac{\gamma^dN}{\rho_2}\Bigr)^{(d-1)/d} .
+\]
+Here $\gamma^{-d}(\gamma^dN)^{(d-1)/d}=N^{(d-1)/d}/\gamma$. Now $s\to s(N)$, and $\varepsilon$ is as small as we like.
+\end{proof}
+
+\subsection{The upper bound for the energy}
+For $\mu>\mu_\gamma$ we have $p_\gamma(\mu)>0$. Let $\omega$ be the normalized projection onto the ground states of $H-\mu N$ on the torus $\mathbb T$ with side $L=\nu l$. It is a translation invariant state with $\mathcal E_\mu(\omega)=-L^dp_L(\mu)$. This is the matter from which we cut out the drop.
+
+\begin{lemma}\label{lem:bulk}
+For each $q>0$ there are $t_0,\delta_0>0$, and for each $\delta\le\delta_0$ for which $1/\delta$ is an integer there is $\gamma_0>0$ such that for $\gamma\le\gamma_0$ and $\mu_\gamma<\mu\le\mu_\gamma+t_0$ we have $\E(n_0-\rho_2)^2\le q$ for all large $\nu$. How large $\nu$ has to be may depend on $\mu$ and $\gamma$.
+\end{lemma}
+\begin{proof}
+We use the results of Section~\ref{sec:state} with $\varepsilon=\frac1{10}$. For large $\nu$ we have $p_L(\mu)\ge\frac12p_\gamma(\mu)>0$, so $\mathcal E_\mu(\omega)<0$, and \eqref{eq:relative} gives $u>0$. So \eqref{eq:little} holds with $s_1=0$. In Proposition~\ref{prop:compare} the sum over the blocks is not negative. So $(1-\theta)L^dp_L(\mu)\le\epsilon_\nu l^du\,\nu^d$, and $\theta\to1$ for $\nu\to\infty$. By Proposition~\ref{prop:quoted}~(b) $\E(n_0-\rho_2)^2\le\epsilon_3+C(1-\theta)$, and here $\epsilon_3$ is a number of the type $\epsilon_1$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:surface}]
+Let $\eta\in(0,\frac1{16})$ be small. In this proof $C_\eta$ may depend on $\eta$, but not on $\delta$, $\gamma$ and $\lambda$. Let $\varepsilon',\delta_1,\lambda_0$ be the numbers of Lemma~\ref{lem:trial}. We choose a small $q>0$, depending on $\eta$, then $1/\delta$ as a large integer with $\delta\le\min(\delta_0,\delta_1)$, and then $\gamma$ small. Let $\lambda\ge\lambda_0$, and let $v$ be the function in Lemma~\ref{lem:trial}, with the value $a_b$ on the cube $\delta(b+[0,1)^d)$. Let
+\[
+ \mathsf R=\{b\in\Z^d:a_b=\rho_2\}\qquad\text{and}\qquad\mathsf S=\{b\in\Z^d:0<a_b\le\rho_2-\varepsilon'\} .
+\]
+We call $\mathsf S$ the \emph{layer}. Let $\mathsf R_1$ be the set of all blocks of $\mathsf R$ at a distance of at most $D_\delta$ from the complement of $\mathsf R$. By Lemma~\ref{lem:trial}~(b) the cubes $\delta(b+[0,1)^d)$ with $b\in\mathsf R_1\cup\mathsf S$ lie in $D_2$ and are not farther than $C$ from the complement of $D_1$. So the bounds for $D_2\setminus D_1$ and for the inner strip of $D_1$ in this lemma give
+\begin{equation}\label{eq:layer}
+ |\mathsf R_1|+|\mathsf S|\ \le\ C_\eta\,\delta^{-d}\lambda^{d-1} .
+\end{equation}
+
+\emph{The trial state.} Let $\mu>\mu_\gamma$ be close to $\mu_\gamma$, and let $\omega$ be the state of Lemma~\ref{lem:bulk} on a torus with a large $\nu$, depending also on $\lambda$. We regard $\mathsf R\cup\mathsf S$ as a set of blocks on this torus. First let $\omega_{\mathsf R}$ be the restriction of $\omega$ to the union of the blocks of $\mathsf R$. In this state we clear a corridor at the boundary of $\mathsf R$: we use \cite[Lemma~2.1]{Quantum} on $\mathsf R$ with $\chi(x)=\sin(\frac\pi2\min(1,(\dist(x,\partial\mathsf R)-r)_+))$. The new state satisfies the condition of Dirichlet at $\partial\mathsf R$, and its particles have a distance of at least $r$ from $\partial\mathsf R$. Then we put $N_b=\lfloor a_bl^d\rfloor$ particles into each block $b\in\mathsf S$. They are in a cube with the side $l-r$ in the middle of the block, with the condition of Dirichlet at the boundary of this cube, in a state in which the sum of the kinetic energy and of the energy of $\varphi$ is the lowest one. Let $\omega^\bullet$ be the product of the new state on $\mathsf R$ and of the states in the blocks of $\mathsf S$. A particle in $\mathsf R$ and a particle in the layer, and two particles in different blocks of the layer, have a distance of at least $r$. So $\omega^\bullet$ is a state of particles in $\R^d$, and there is no energy of $\varphi$ between these parts. The cubes with sides in $[1,2]$ that meet the corridor, as in \cite[Lemma~2.1]{Quantum}, have together a volume of at most $C|\mathsf R_1|l^{d-1}$. So the kinetic energy increases by at most $C|\mathsf R_1|l^{d-1}$, and at most $C|\mathsf R_1|l^{d-1}$ particles are taken out. The energy of $\varphi\ge0$ does not increase, and each particle has a bounded energy of attraction with the others. Below we compute the kinetic energies and the energies of $\varphi$ inside of the parts, the terms with $\mu$ and all attractions before the corridor is cleared. These numbers are defined for $\omega_{\mathsf R}$ and for the states in the blocks of $\mathsf S$, although their product need not be a state of the whole system, since particles of two parts can be too close to each other. The energy of $\omega^\bullet$, minus $\mu$ times the number of its particles, is at most their sum plus $C|\mathsf R_1|l^{d-1}$, since $\mu<0$. By \eqref{eq:layer} the last term is at most $C_\delta C_\eta\gamma\cdot\gamma^{-d}\lambda^{d-1}$.
+
+\emph{The energy of the bulk.} By the translation invariance the mean energy of a block in $\omega$, with one half of the energy of its pairs with other blocks, is $\nu^{-d}\mathcal E_\mu(\omega)=-l^dp_L(\mu)\le0$. So the energy of $\omega_{\mathsf R}$ without its surroundings is
+\begin{equation}\label{eq:cutout}
+ \mathcal E_{\mathsf R}\ \le\ \frac12\sum_{b\in\mathsf R,\,b'\notin\mathsf R}\E\bigl[\mathbf K(b,b')-\Phi(b,b')\bigr]\ \le\ \frac{l^d}2\sum_{b\in\mathsf R,\,b'\notin\mathsf R}j_{b-b'}\,\rho_2^2+(Cq^{1/2}+\epsilon_1)\,l^d|\mathsf R_1| .
+\end{equation}
+Here $\mathcal E_{\mathsf R}$ is the mean value of $\sum_{b\in\mathsf R}(\mathcal T_b-\mu|X_b|)+\frac12\sum_{b,b'\in\mathsf R}(\Phi(b,b')-\mathbf K(b,b'))$, and we have used $\varphi\ge0$, \eqref{eq:block} and $\E n_bn_{b'}\le\E n_0^2\le\rho_2^2+Cq^{1/2}$, which follows from Lemma~\ref{lem:bulk}.
+
+\emph{The energy of the layer.} Let $e_l(N')$ be the lowest energy of $N'$ particles with the energy $\varphi$ in a cube with the side $l-r$ and Dirichlet conditions. For $\gamma\to0$ and fixed $\delta$ we have $l\to\infty$ and $l^{-d}e_l(\lfloor\rho l^d\rfloor)\to a(\rho)$ for each $\rho<\rho_{\rm cp}$. Since $\varphi\ge0$, $e_l(N')$ does not decrease in $N'$. Since $\rho_2-\varepsilon'<\rho_{\rm cp}$, the limit exists on $[0,\rho_2-\varepsilon']$, and $a$ is continuous there. So \emph{the convergence is uniform on this interval}. Hence the kinetic energy, the energy of $\varphi$ and the term with $\mu$ of a block $b\in\mathsf S$ are together at most
+\[
+ l^d\bigl(a(a_b)-\mu a_b+\epsilon_1\bigr)\ =\ l^d\Bigl(W(a_b)+\frac\alpha2a_b^2-(\mu-\mu_*)a_b+\epsilon_1\Bigr) .
+\]
+By \eqref{eq:block} $-\mathbf K(b,b')$ is at most $l^d(-j_{b-b'}a_ba_{b'}+\epsilon_1j_{b-b'}+\beta_{b-b'})$ for $b,b'\in\mathsf S$. For $b\in\mathsf R$ and $b'\in\mathsf S$ the same holds in the mean, with an error of $Cq^{1/2}j_{b-b'}$ in addition, since $|\E n_b-\rho_2|\le q^{1/2}$.
+
+\emph{The sum.} We put $a_b=0$ for all other blocks. For $b\in\mathsf S$ we write $\frac\alpha2a_b^2=\frac12\sum_kj_ka_b^2$. Together with the terms of the pairs this gives, if we take the mean value over the two orders of each pair, $\frac14j_{b-b'}(a_b-a_{b'})^2$ for each ordered pair $(b,b')$ in $\mathsf S\times\mathsf S$, and $\frac12j_{b-b'}(a_b-a_{b'})^2$ for each $b'\in\mathsf S$ and $b\notin\mathsf S$: for $b\in\mathsf R$ the term $\frac12j_{b-b'}\rho_2^2$ is the one in \eqref{eq:cutout}. The pairs of a block of $\mathsf R$ and a block outside of $\mathsf R\cup\mathsf S$ have in \eqref{eq:cutout} the term $\frac12j_{b-b'}\rho_2^2$. So by \eqref{eq:blockF} the sum of all terms is $\gamma^{-d}\mathcal F(v)$ up to errors. With \eqref{eq:layer} and Lemma~\ref{lem:trial}~(c)
+\begin{equation}\label{eq:trialenergy}
+\begin{aligned}
+ \mathcal E_\mu(\omega^\bullet)\ &\le\ \gamma^{-d}\mathcal F(v)+(Cq^{1/2}+\epsilon_1)\,l^d\bigl(|\mathsf R_1|+|\mathsf S|\bigr)+C_\delta C_\eta\,\gamma\,\gamma^{-d}\lambda^{d-1}\\
+ &\le\ \gamma^{-d}\lambda^{d-1}\bigl[(1+\eta)\kappa+C_\eta(Cq^{1/2}+\epsilon_1)+C_\delta C_\eta\gamma\bigr]\ \le\ (1+2\eta)\,\kappa\,\gamma^{-d}\lambda^{d-1} ,
+\end{aligned}
+\end{equation}
+if first $q$, then $\delta$ and a number $t_1>0$ and then $\gamma$ are small enough, depending only on $\eta$, for all $\mu$ with $\mu_\gamma<\mu\le\mu_\gamma+t_1$. Here $\mathcal E_\mu$ is the energy in $\R^d$ minus $\mu$ times the number of particles.
+
+\emph{The number of particles.} Let $N'$ be the random number of the particles in $\omega^\bullet$. It is at most $C_{\eta,\lambda}\gamma^{-d}$. By the definition of $E(N')$
+\[
+ \E\,s(N')\ =\ \E\bigl[E(N')-\mu N'\bigr]+(\mu-\mu_\gamma)\,\E N'\ \le\ \mathcal E_\mu(\omega^\bullet)+(\mu-\mu_\gamma)\,\E N' .
+\]
+For given $\gamma$ and $\lambda$ we choose $\mu$ in this interval so close to $\mu_\gamma$ that $\E\,s(N')\le(1+3\eta)\kappa\gamma^{-d}\lambda^{d-1}$. Moreover
+\[
+ \E\,\Bigl|\gamma^dN'-\int v\Bigr|\ \le\ \delta^d\sum_{b\in\mathsf R}\E|n_b-\rho_2|+\bigl(\epsilon_1+C_\delta\gamma\bigr)\delta^d\bigl(|\mathsf R|+|\mathsf S|\bigr)\ \le\ \eta\,\lambda^d ,
+\]
+if $q$, $\delta$ and $\gamma$ are small, since $\delta^d(|\mathsf R|+|\mathsf S|)\le C\lambda^d$ for large $\lambda_0$. With Lemma~\ref{lem:trial}~(c) $\E|\gamma^dN'-\rho_2\lambda^d|\le2\eta\lambda^d$. So with a probability of at least $1-2\eta^{1/2}$ we have $|\gamma^dN'-\rho_2\lambda^d|\le\eta^{1/2}\lambda^d$. Since $s(N')\ge0$ for all $N'$, there is a number $N'$ with
+\begin{equation}\label{eq:goodnumber}
+ |\gamma^dN'-\rho_2\lambda^d|\ \le\ \eta^{1/2}\lambda^d\qquad\text{and}\qquad s(N')\ \le\ \frac{1+3\eta}{1-2\eta^{1/2}}\,\kappa\,\gamma^{-d}\lambda^{d-1} .
+\end{equation}
+
+\emph{All numbers.} Let $N\ge V_0\gamma^{-d}$ with a large $V_0$. We choose $\lambda$ with $(\rho_2+\eta^{1/2})\lambda^d=\gamma^dN$. So $\lambda\ge\lambda_0$, and for the number $N'$ in \eqref{eq:goodnumber} we have $0\le N-N'\le2\eta^{1/2}\gamma^{-d}\lambda^d\le C\eta^{1/2}N$. The particles that are missing form a second cluster, and by \eqref{eq:bounds} it costs at most $s(N-N')\le C(\eta^{1/2}N)^{(d-1)/d}/\gamma$. Since $\lambda^d\le\gamma^dN/\rho_2$,
+\[
+ s(N)\ \le\ s(N')+s(N-N')\ \le\ \frac{N^{(d-1)/d}}\gamma\Bigl[\frac{1+3\eta}{1-2\eta^{1/2}}\,\kappa\,\rho_2^{-\frac{d-1}d}+C\eta^{\frac{d-1}{2d}}\Bigr] .
+\]
+This is the claim, since $\eta$ is as small as we like.
+\end{proof}
+
+\subsection{The shape}
+\begin{proof}[Proof of Theorem~\ref{thm:shape}]
+Let $h,\eta>0$ be given, $\eta<1$. Let $\varepsilon_0\le1$ and $V_0$ be the numbers of Corollary~\ref{cor:random} for $\frac\eta4$ in place of $\eta$. Let $V=\gamma^dN$, let $\varepsilon>0$ be small, depending on $\varepsilon_0$, $h$ and $\eta$, and take a state of $N$ particles with an energy of $\mu_\gamma N+s$, where $s\le s(N)+\varepsilon N^{(d-1)/d}/\gamma$.
+
+\emph{Bounded supports.} We multiply the state from both sides with $\prod_j\chi(x_j/t)$, where $\chi$ is a smooth function with a bounded support, $0\le\chi\le1$ and $\chi=1$ near $0$, and normalize it. For $t\to\infty$ its energy tends to the energy of the given state, and the law of the positions converges in total variation. So it is enough to prove the claim for states in which all particles lie in a fixed cube, with $2\varepsilon$ in place of $\varepsilon$ in the bound for $s$: the event in the theorem is the same for all $t$, and its probability converges.
+
+\emph{The claim does not change if the particles are shifted}, since the point $z$ is arbitrary. So we can use the random set $X$ and the random function $v$ of Proposition~\ref{prop:cluster}, with $\varepsilon$ and $h$. By this proposition and the upper bound in Theorem~\ref{thm:surface}
+\[
+ \E\,\mathcal F(v)\ \le\ (1+\varepsilon)\,\gamma^ds\ \le\ (1+C\varepsilon)\,\kappa\,(V/\rho_2)^{(d-1)/d} ,
+\]
+if $\gamma$ is small and $V$ is large, and $|\int v-V|\le\varepsilon^{1/2}V$ with a probability of at least $1-\varepsilon^{1/2}$. If $\varepsilon$ is small enough, then Corollary~\ref{cor:random} applies. So with a probability of at least $1-\frac\eta4$ there is $z\in\R^d$ such that
+\[
+ \int|v-\rho_21_D|\,dy\ \le\ \frac\eta4V,\qquad D=z+(V/\rho_2)^{1/d}\mathsf D .
+\]
+We take the average over cubes with side $h$. The function $(1_D)^h$ differs from $1_D$ only at points at a distance of at most $Ch$ from the boundary of the convex body $D$. Hence
+\[
+ \int|v^h-\rho_21_D|\,dy\ \le\ \frac\eta4V+\rho_2\int|(1_D)^h-1_D|\,dy\ \le\ \frac\eta4V+C_h\,V^{(d-1)/d}\ \le\ \frac\eta2V
+\]
+for large $V$. By Proposition~\ref{prop:cluster}~(b) $\int|\rho_X-v^h|\le\varepsilon^{1/2}V\le\frac\eta2V$ with a probability of at least $1-\varepsilon^{1/2}$. So $\int|\rho_X-\rho_21_D|\le\eta V$ with a probability of at least $1-\eta$. If $J_0$ depends only on the Euclidean length, then $\tau$ does not depend on $e$, and $\mathsf D$ is a ball.
+\end{proof}
+
+\section{One bound cluster}\label{sec:cluster}
+\begin{proof}[Proof of Corollary~\ref{cor:cluster}]
+We write $s(N)=E(N)-\mu_\gamma N$ and $\bar\kappa=\kappa\,\rho_2^{-(d-1)/d}$. So Theorem~\ref{thm:surface} says that $s(N)\gamma/(\bar\kappa N^{(d-1)/d})$ lies between $1-\varepsilon$ and $1+\varepsilon$ if $\gamma\le\gamma_0(\varepsilon)$ and $N\ge V_0(\varepsilon)\gamma^{-d}$, where we may assume $V_0(\varepsilon)\ge1$. We have $E(N)\le E(k)+E(N-k)$ for all $0<k<N$, since two clusters can be far from each other. We prove the corollary for $\gamma\le\gamma_0(\varepsilon)$ and $N\ge V_1\gamma^{-d}$, where $\varepsilon$ is small, depending on $\eta$, and then $V_1$ is large, depending on $\varepsilon$ and $\eta$.
+
+(a) Let $V_1\ge V_0(\varepsilon)/\eta$ and $\eta N\le k\le(1-\eta)N$. Then the theorem holds for $k$, $N-k$ and $N$. With $x=k/N$
+\[
+ E(k)+E(N-k)-E(N)\ \ge\ \frac{\bar\kappa}\gamma N^{(d-1)/d}\bigl[(1-\varepsilon)\bigl(x^{(d-1)/d}+(1-x)^{(d-1)/d}\bigr)-(1+\varepsilon)\bigr] .
+\]
+Since $d\ge2$, the function $x^{(d-1)/d}+(1-x)^{(d-1)/d}-1$ is positive for $0<x<1$. So it has a positive minimum on $[\eta,1-\eta]$, and the claim follows for small $\varepsilon$.
+
+(b) If $E(N)=E(k)+E(N-k)$ for some $0<k<N$, then we split $N$ into $k$ and $N-k$. We repeat this with the parts as long as it is possible. So $N=k_1+\dots+k_p$ with $s(N)=s(k_1)+\dots+s(k_p)$, and each part $k_i$ is $1$ or satisfies
+\begin{equation}\label{eq:nosplit}
+ E(k_i)<E(k)+E(k_i-k)\qquad\text{for all }0<k<k_i .
+\end{equation}
+Let $N_{\rm s}$ be the sum of the parts with $k_i<V_0\gamma^{-d}$, where $V_0=V_0(\varepsilon)$. For these parts $k_i^{(d-1)/d}\gamma^{-1}=k_i(\gamma^dk_i)^{-1/d}\ge V_0^{-1/d}k_i$. So the lower bound in \eqref{eq:bounds} gives $s(k_i)\ge c\,V_0^{-1/d}k_i$, and with the upper bound for $s(N)$
+\[
+ c\,V_0^{-1/d}N_{\rm s}\ \le\ s(N)\ \le\ C\,N\,(\gamma^dN)^{-1/d}\ \le\ C\,V_1^{-1/d}N .
+\]
+Hence $N_{\rm s}\le\varepsilon N$ if $V_1\ge V_0\,(C/(c\,\varepsilon))^d$. For the other parts we use Theorem~\ref{thm:surface}. If $k_*$ is the largest one of them, then
+\[
+ (1-\varepsilon)\,(1-\varepsilon)N\,k_*^{-1/d}\ \le\ (1-\varepsilon)\sum_{k_i\ge V_0\gamma^{-d}}k_i^{(d-1)/d}\ \le\ (1+\varepsilon)\,N^{(d-1)/d} .
+\]
+So $k_*\ge\bigl(\frac{(1-\varepsilon)^2}{1+\varepsilon}\bigr)^dN\ge(1-\eta)N$ for small $\varepsilon$. This is larger than $1$. By \eqref{eq:nosplit} and \cite[Section~7.8]{Quantum} the Hamiltonian of $k_*$ particles without the motion of the center of mass has an eigenvalue at the bottom of its spectrum.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{AlbertiBellettiniII} G. Alberti and G. Bellettini,
+A non-local anisotropic model for phase transitions: asymptotic behaviour of rescaled energies,
+European Journal of Applied Mathematics \textbf{9} (1998), no.~3, 261--284.
+\href{https://doi.org/10.1017/s0956792598003453}{doi:10.1017/s0956792598003453}.
+
+\bibitem{AlbertiBellettiniI} G. Alberti and G. Bellettini,
+A nonlocal anisotropic model for phase transitions. Part I: the optimal profile problem,
+Mathematische Annalen \textbf{310} (1998), no.~3, 527--560.
+\href{https://doi.org/10.1007/s002080050159}{doi:10.1007/s002080050159}.
+
+\bibitem{ABCP} G. Alberti, G. Bellettini, M. Cassandro and E. Presutti,
+Surface tension in Ising systems with Kac potentials,
+Journal of Statistical Physics \textbf{82} (1996), nos.~3--4, 743--796.
+\href{https://doi.org/10.1007/bf02179792}{doi:10.1007/bf02179792}.
+
+\bibitem{AFS} Y. Au Yeung, G. Friesecke and B. Schmidt,
+Minimizing atomic configurations of short range pair potentials in two dimensions: crystallization in the Wulff shape,
+Calculus of Variations and Partial Differential Equations \textbf{44} (2012), nos.~1--2, 81--100.
+\href{https://doi.org/10.1007/s00526-011-0427-6}{doi:10.1007/s00526-011-0427-6}.
+
+\bibitem{BBP} O. Benois, T. Bodineau and E. Presutti,
+Large deviations in the van der Waals limit,
+Stochastic Processes and their Applications \textbf{75} (1998), no.~1, 89--104.
+\href{https://doi.org/10.1016/s0304-4149(98)00002-7}{doi:10.1016/s0304-4149(98)00002-7}.
+
+\bibitem{BBBP} O. Benois, T. Bodineau, P. Butt\`a and E. Presutti,
+On the Validity of van der Waals Theory of Surface Tension,
+Markov Processes and Related Fields \textbf{3} (1997), no.~2, 175--198.
+
+\bibitem{BIV} T. Bodineau, D. Ioffe and Y. Velenik,
+Rigorous probabilistic analysis of equilibrium crystal shapes,
+Journal of Mathematical Physics \textbf{41} (2000), no.~3, 1033--1098.
+\href{https://doi.org/10.1063/1.533180}{doi:10.1063/1.533180}, \href{https://arxiv.org/abs/math/9911106}{arXiv:math/9911106}. The numbers of sections and theorems are those of the arXiv version.
+
+\bibitem{BodineauPresutti} T. Bodineau and E. Presutti,
+Surface tension and Wulff shape for a lattice model without spin flip symmetry,
+Annales Henri Poincar\'e \textbf{4} (2003), no.~5, 847--896.
+\href{https://doi.org/10.1007/s00023-003-0149-1}{doi:10.1007/s00023-003-0149-1}.
+
+\bibitem{BrooksSeiringer} M. Brooks and R. Seiringer,
+Validity of Bogoliubov's approximation for translation-invariant Bose gases,
+Probability and Mathematical Physics \textbf{3} (2022), 939--1000.
+\href{https://doi.org/10.2140/pmp.2022.3.939}{doi:10.2140/pmp.2022.3.939}.
+
+\bibitem{Bulgac} A. Bulgac,
+Dilute Quantum Droplets,
+Physical Review Letters \textbf{89} (2002), no.~5, article 050402.
+\href{https://doi.org/10.1103/physrevlett.89.050402}{doi:10.1103/physrevlett.89.050402}.
+
+\bibitem{CCELM} E. A. Carlen, M. C. Carvalho, R. Esposito, J. L. Lebowitz and R. Marra,
+Droplet minimizers for the Gates--Lebowitz--Penrose free energy functional,
+Nonlinearity \textbf{22} (2009), no.~12, 2919--2952.
+\href{https://doi.org/10.1088/0951-7715/22/12/007}{doi:10.1088/0951-7715/22/12/007}.
+
+\bibitem{CesaroniNovaga} A. Cesaroni and M. Novaga,
+The isoperimetric problem for nonlocal perimeters,
+Discrete and Continuous Dynamical Systems -- S \textbf{11} (2018), no.~3, 425--440.
+\href{https://doi.org/10.3934/dcdss.2018023}{doi:10.3934/dcdss.2018023}.
+
+\bibitem{CCK} J. T. Chayes, L. Chayes and R. Koteck\'y,
+The analysis of the Widom--Rowlinson model by stochastic geometric methods,
+Communications in Mathematical Physics \textbf{172} (1995), no.~3, 551--569.
+\href{https://doi.org/10.1007/BF02101808}{doi:10.1007/BF02101808}.
+
+\bibitem{DelNinDeLuca} G. Del Nin and L. De Luca,
+The Square Sticky Disk: Crystallization and Gamma-Convergence to the Octagonal Anisotropic Perimeter,
+SIAM Journal on Mathematical Analysis \textbf{58} (2026), no.~3, 3238--3266.
+\href{https://doi.org/10.1137/25m1745301}{doi:10.1137/25m1745301}.
+
+\bibitem{DeMasiGobron} A. De Masi and T. Gobron,
+Liquid--vapor interfaces and surface tension in a mesoscopic model of fluid with nonlocal interactions,
+Journal of Statistical Physics \textbf{115} (2004), no.~1--2, 643--679.
+\href{https://doi.org/10.1023/B:JOSS.0000019834.85465.a2}{doi:10.1023/B:JOSS.0000019834.85465.a2}.
+
+\bibitem{FMP} A. Figalli, F. Maggi and A. Pratelli,
+A mass transportation approach to quantitative isoperimetric inequalities,
+Inventiones mathematicae \textbf{182} (2010), no.~1, 167--211.
+\href{https://doi.org/10.1007/s00222-010-0261-z}{doi:10.1007/s00222-010-0261-z}.
+
+\bibitem{Quantum} D. Goel,
+Bosons and fermions with a weak attraction of long but finite range can jump in density and, at temperature zero, hold themselves together,
+version 1 (2026).
+\href{https://doi.org/10.5281/zenodo.25657239}{doi:10.5281/zenodo.25657239}.
+
+\bibitem{Harborth} H. Harborth,
+L\"osung zu Problem 664A,
+Elemente der Mathematik \textbf{29} (1974), 14--15.
+
+\bibitem{HeitmannRadin} R. C. Heitmann and C. Radin,
+The ground state for sticky disks,
+Journal of Statistical Physics \textbf{22} (1980), no.~3, 281--287.
+\href{https://doi.org/10.1007/bf01014644}{doi:10.1007/bf01014644}.
+
+\bibitem{DJKP} F. den Hollander, S. Jansen, R. Koteck\'y and E. Pulvirenti,
+The Widom--Rowlinson model: Mesoscopic fluctuations for the critical droplet,
+preprint, \href{https://arxiv.org/abs/1907.00453v3}{arXiv:1907.00453v3} (2019, revised 2026).
+
+\bibitem{KubinPonsiglione} A. Kubin and M. Ponsiglione,
+Attractive Riesz potentials acting on hard spheres,
+Nonlinearity \textbf{34} (2021), no.~1, 350--371.
+\href{https://doi.org/10.1088/1361-6544/abcb06}{doi:10.1088/1361-6544/abcb06}.
+
+\bibitem{LMP99} J. L. Lebowitz, A. Mazel and E. Presutti,
+Liquid--vapor phase transitions for systems with finite-range interactions,
+Journal of Statistical Physics \textbf{94} (1999), no.~5--6, 955--1025.
+\href{https://doi.org/10.1023/A:1004591218510}{doi:10.1023/A:1004591218510}.
+
+\bibitem{LewinNamRougerie} M. Lewin, P. T. Nam and N. Rougerie,
+Derivation of Hartree's theory for generic mean-field Bose systems,
+Advances in Mathematics \textbf{254} (2014), 570--621.
+\href{https://doi.org/10.1016/j.aim.2013.12.010}{doi:10.1016/j.aim.2013.12.010}.
+
+\bibitem{LiebYau} E. H. Lieb and H.-T. Yau,
+The Chandrasekhar theory of stellar collapse as the limit of quantum mechanics,
+Communications in Mathematical Physics \textbf{112} (1987), 147--174.
+\href{https://doi.org/10.1007/BF01217684}{doi:10.1007/BF01217684}.
+
+\bibitem{MaggiRestrepo} F. Maggi and D. Restrepo,
+Uniform stability in the Euclidean isoperimetric problem for the Allen--Cahn energy,
+Analysis \& PDE \textbf{17} (2024), no.~5, 1761--1830.
+\href{https://doi.org/10.2140/apde.2024.17.1761}{doi:10.2140/apde.2024.17.1761}.
+
+\bibitem{NPST} M. Novaga, E. Paolini, E. Stepanov and V. M. Tortorelli,
+Isoperimetric clusters in homogeneous spaces via concentration compactness,
+The Journal of Geometric Analysis \textbf{32} (2022), no.~11, article 263.
+\href{https://doi.org/10.1007/s12220-022-01009-8}{doi:10.1007/s12220-022-01009-8}.
+
+\bibitem{QLLC} J. Qiu, Y. Li, W. Li and H. Chen,
+Single-crystal selection and the Wulff shape for the planar Lennard--Jones potential,
+revision (version 4) of a manuscript (2026).
+\href{https://doi.org/10.5281/zenodo.25434874}{doi:10.5281/zenodo.25434874}.
+
+\bibitem{RBNV} P.-G. Reinhard, M. Bender, W. Nazarewicz and T. Vertse,
+From finite nuclei to the nuclear liquid drop: Leptodermous expansion based on self-consistent mean-field theory,
+Physical Review C \textbf{73} (2006), no.~1, article 014309.
+\href{https://doi.org/10.1103/PhysRevC.73.014309}{doi:10.1103/PhysRevC.73.014309}.
+
+\bibitem{Schreiber} T. Schreiber,
+Surface order large deviations of phase interfaces for the continuum Widom--Rowlinson model in high density limit,
+Reports on Mathematical Physics \textbf{53} (2004), no.~2, 275--289.
+\href{https://doi.org/10.1016/S0034-4877(04)90015-8}{doi:10.1016/S0034-4877(04)90015-8}.
+
+\bibitem{vdWaals} J. D. van der Waals,
+The thermodynamic theory of capillarity under the hypothesis of a continuous variation of density,
+translated by J. S. Rowlinson,
+Journal of Statistical Physics \textbf{20} (1979), no.~2, 200--244.
+\href{https://doi.org/10.1007/bf01011514}{doi:10.1007/bf01011514}.
+
+\bibitem{Zwerger} W. Zwerger,
+Quantum-unbinding near a zero temperature liquid--gas transition,
+Journal of Statistical Mechanics: Theory and Experiment \textbf{2019} (2019), no.~10, article 103104.
+\href{https://doi.org/10.1088/1742-5468/ab3ccc}{doi:10.1088/1742-5468/ab3ccc}.
+
+\end{thebibliography}
+
+\end{document}
