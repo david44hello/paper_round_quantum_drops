@@ -1,9 +1,9 @@
 # Quantum Particles Can Form One Round Drop without a Container, with the Surface Tension of van der Waals
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-26)  
+**Version:** `v2` (2026-12-27)  
 **Permanent record:** https://mathpreprints.org/QSSKS.GFCFS  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25661063  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25673302  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25661062
 
 ## Abstract
@@ -14,31 +14,29 @@ We consider N identical quantum particles, bosons or fermions, in the whole spac
 
 Lean 4 source: https://github.com/david44hello/paper_round_quantum_drops/tree/main/lean (checked with `lake comparator` using `nanoda` 0.4.32).
 
-This repository contains conditional Lean 4 proofs for [version 1 of the paper](https://doi.org/10.5281/zenodo.25661063). The argument treats a quantum gas with a hard core and a long-range attraction. It estimates the excess above the bulk energy, identifies the shape of near-minimizing states and finds a bound cluster with nearly the prescribed number of particles.
+This repository contains conditional Lean 4 proofs for [version 1 of the paper](https://doi.org/10.5281/zenodo.25661063) (identical mathematics in version 2). The argument treats a quantum gas with a hard core and a long-range attraction. It estimates the excess above the bulk energy, identifies the shape of near-minimizing states and finds a bound cluster with nearly the prescribed number of particles.
 
 The three conclusions follow from the model conditions and cited external inputs. These include the interface results of Alberti and Bellettini, the quantitative Wulff inequality of Figalli, Maggi and Pratelli, and the thermodynamic and finite-volume quantum estimates and their applications to the states detailed in the Lean folder. The bound cluster result also uses local Rellich compactness. These inputs are explicit hypotheses and are not proved here.
 
 The [lean folder](lean/README.md) contains the proofs, their assumptions and the comparison files. Its reading guide explains their relation to the paper.
 
-Theorem numbers as in version 1 of the paper.
+Theorem numbers as in version 2 of the paper.
 
-```bash
-cd lean
-./scripts/check.sh
-```
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_round_quantum_drops/
 
 ## Contents
 
-- `paper/round_quantum_drops_v1.pdf`: the paper (v1, 22 pages).
-- `paper/round_quantum_drops_v1.tex`: its LaTeX source.
-- `lean/`: conditional Lean 4 formalization of the three main results (`Theorem 1.1`, `Theorem 1.2`, `Corollary 1.3`); see [`lean/README.md`](lean/README.md).
-- `timestamps/`: independent RFC 3161 and OpenTimestamps cryptographic timestamp proofs.
-- `SHA256SUMS`: checksums of the repository files (excluding `timestamps/`).
+- `paper/round_quantum_drops_v2.pdf`: the paper (v2, 22 pages).
+- `paper/round_quantum_drops_v2.tex`: its LaTeX source.
+- `lean/`: the Lean 4 formalization.
+- `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean 4 formalization (`lean/`): Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`lean/LICENSE`](lean/LICENSE).
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
