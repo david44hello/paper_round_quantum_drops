@@ -12,11 +12,11 @@ All three main results are proved given cited results from the literature and th
 Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_round_quantum_drops/
 <!-- LIVE-LINKS-END -->
 
-Theorem numbers as in version 1 of the paper.
+Theorem numbers as in version 3 of the paper.
 
-# Quantum Particles Can Form One Round Drop without a Container, with the Surface Tension of van der Waals
+# Quantum Particles Can Form One Round Drop by Themselves, with the Surface Tension of van der Waals
 
-The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_round_quantum_drops). The [version 1 preprint](https://doi.org/10.5281/zenodo.25661063) fixes the numbering.
+The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_round_quantum_drops). The numbers are the same in all versions, from the [version 1 preprint](https://doi.org/10.5281/zenodo.25661063) on.
 
 ## Results
 
@@ -64,4 +64,4 @@ lake comparator --config=comparator.json
 
 The comparison template in `RegistryChallenge.lean` intentionally leaves three proofs open. `RegistrySolution.lean` imports the proof library.
 
-Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0. See [LICENSE](LICENSE).
+Copyright (C) Dave Goel 2026–now. See [LICENSE](../LICENSE) for the terms covering this revision and earlier public files.

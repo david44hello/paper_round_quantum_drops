@@ -1,33 +1,35 @@
-# Quantum Particles Can Form One Round Drop without a Container, with the Surface Tension of van der Waals
+# Quantum Particles Can Form One Round Drop by Themselves, with the Surface Tension of van der Waals
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-27)  
+**Version:** `v3` (2026-12-29)  
 **Permanent record:** https://mathpreprints.org/QSSKS.GFCFS  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25673302  
-**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25661062
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25735202  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25661062  
+**Hexagon Math:** https://hexagonmath.org/2612.08949
 
 ## Abstract
 
-We consider N identical quantum particles, bosons or fermions, in the whole space of d ≥ 2 dimensions, without a container. They have a hard core and a weak attractive pair force that depends only on the distance and has a long but finite range R, and they are described by the Schrödinger equation. If the attraction is strong enough (its strength is its integral over the space), then for almost every strength they hold together at a positive density, provided that R is large enough, depending on the strength. A recent paper of ours shows that for large R and N ≥ R^d their lowest energy is a volume term proportional to N plus a surface term between two constants times R N^((d−1)/d). We determine the surface term and the shape of the clusters. For each given accuracy the following holds if R and N/R^d are large enough, depending on the accuracy and on the strength. The surface term is the energy of the surface of a round ball that contains N particles at the density of the matter, and the energy per area is the surface tension that the theory of van der Waals gives, R times the minimum of a variational problem in one dimension. In every state of N particles whose energy is close enough to the lowest one the particles form one round drop: with a probability close to one the density, averaged over a small fraction of the range, is nearly constant in one ball and nearly zero outside of it, except on a small part of the volume. If the attraction depends also on the direction, then the surface tension may depend on it, too, and in general the ball is replaced by the body of Wulff that belongs to this surface tension. For R and N as above there is also a bound cluster with almost N particles, and to divide a cluster into two large parts costs an energy of the order of its surface. Nothing is assumed about the structure of the matter in the drop. It may be superfluid, normal or crystalline. The proof compares a cluster with matter that is glued together from pieces of independent copies of the cluster, and so it reduces the Schrödinger equation of N particles to a variational problem for the density alone.
+Why is a large drop round? We answer this question for N identical quantum particles, bosons or fermions, in two or more dimensions, without a container. They have a hard core and a weak pair attraction of Kac type with a long but finite range. The attraction depends only on the distance, and its strength is its integral over space. For almost every large enough strength, the ground state energy is a bulk term proportional to N plus a surface term, which was known only up to constant factors. We prove that the surface term is, up to any given relative error, the surface energy of one round ball of N particles at the bulk density, if the range is long enough and the drop is large compared with the range. The surface tension is that of van der Waals theory, given by a one-dimensional variational problem. Under the same conditions, in every state whose energy exceeds the lowest one by at most a small fraction of the surface term, the positions of the particles form one round drop with probability close to one: their density, averaged over a small fraction of the range, is that of one uniform ball up to a small error. There is also a bound cluster of almost N particles. If the attraction depends on the direction, the ball is replaced by a Wulff shape. The proof starts from the Schrödinger equation, compares a cluster with matter glued together from independent copies of itself, and thus reduces the question to a variational problem for the density.
 
 ## Lean 4 Verification
 
 Lean 4 source: https://github.com/david44hello/paper_round_quantum_drops/tree/main/lean (checked with `lake comparator` using `nanoda` 0.4.32).
 
-This repository contains conditional Lean 4 proofs for [version 1 of the paper](https://doi.org/10.5281/zenodo.25661063) (identical mathematics in version 2). The argument treats a quantum gas with a hard core and a long-range attraction. It estimates the excess above the bulk energy, identifies the shape of near-minimizing states and finds a bound cluster with nearly the prescribed number of particles.
+This repository contains conditional Lean 4 proofs for [version 1 of the paper](https://doi.org/10.5281/zenodo.25661063). The three main results have the same statements and numbers in versions 2 and 3. The argument treats a quantum gas with a hard core and a long-range attraction. It estimates the excess above the bulk energy, identifies the shape of near-minimizing states and finds a bound cluster with nearly the prescribed number of particles.
 
 The three conclusions follow from the model conditions and cited external inputs. These include the interface results of Alberti and Bellettini, the quantitative Wulff inequality of Figalli, Maggi and Pratelli, and the thermodynamic and finite-volume quantum estimates and their applications to the states detailed in the Lean folder. The bound cluster result also uses local Rellich compactness. These inputs are explicit hypotheses and are not proved here.
 
 The [lean folder](lean/README.md) contains the proofs, their assumptions and the comparison files. Its reading guide explains their relation to the paper.
 
-Theorem numbers as in version 2 of the paper.
+Theorem numbers as in version 3 of the paper.
 
 Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_round_quantum_drops/
 
 ## Contents
 
-- `paper/round_quantum_drops_v2.pdf`: the paper (v2, 22 pages).
-- `paper/round_quantum_drops_v2.tex`: its LaTeX source.
+- `paper/round_quantum_drops_v3.pdf`: the paper (v3, 27 pages).
+- `paper/round_quantum_drops_v3.tex`: its LaTeX source.
+- `paper/fig_energy.pdf, paper/fig_shape.pdf, paper/fig_idea.pdf`: the figures.
 - `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
 
@@ -36,7 +38,8 @@ Earlier versions remain available at their tags.
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
+- Earlier public files (`lean/`, prior to `v3`): Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0 (preserved; see `LICENSE-APACHE`).
+- New files added from `v3` on (`lean/README.md`) and revised repository documentation: Copyright (C) Dave Goel 2026–now. All rights reserved.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
