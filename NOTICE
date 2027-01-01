@@ -1,0 +1,33 @@
+Copyright (C) Dave Goel 2026--now.
+
+New material in this snapshot is licensed under CC-BY-NC-SA-4.0. See LICENSE.
+The earlier material remains available under the Apache License, Version 2.0.
+The original license is reproduced in third_party/Apache-2.0.txt.
+
+The earlier revision is
+https://github.com/david44hello/paper_round_quantum_drops/tree/c08c8c7cf9b1a16ebd1ea0e0aea70e80d748d942
+
+The 63 modules in lean/RoundDrops/Support/QuantumVDW adapt Dave Goel's work on bosons and fermions with a weak long-range attraction. They select the declarations used here and change the imports. The gas and reference definitions also draw on his work on the density jump of classical hard spheres. The earlier release of these files in this repository used the Apache License, Version 2.0. The three changes to these modules listed below affect comments only.
+
+Companion paper, version 1
+https://doi.org/10.5281/zenodo.25657239
+
+Earlier QuantumVDW sources
+https://github.com/david44hello/paper_round_quantum_drops/tree/c08c8c7cf9b1a16ebd1ea0e0aea70e80d748d942/lean/RoundDrops/Support/QuantumVDW
+
+All Lean code, configuration and scripts are carried forward from that revision.
+The original text of the guides and the metadata retains the same earlier terms.
+The following files have changes to comments only, including license references.
+
+lean/RegistryChallenge.lean
+lean/RoundDrops/RegistryDefinitions.lean
+lean/RoundDrops/Bath.lean
+lean/RoundDrops/Inputs/Fock.lean
+lean/RoundDrops/Reading.lean
+lean/RoundDrops/Coupling.lean
+lean/RoundDrops/SplitCost.lean
+lean/RoundDrops/BathCost.lean
+lean/RoundDrops/StripCount.lean
+lean/RoundDrops/Support/QuantumVDW/PackingTrial.lean
+lean/RoundDrops/Support/QuantumVDW/Scalar.lean
+lean/RoundDrops/Support/QuantumVDW/Inputs/Published.lean

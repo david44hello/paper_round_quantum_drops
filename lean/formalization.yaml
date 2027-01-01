@@ -1,0 +1,179 @@
+version: v0.4
+project:
+  name: >-
+    Surface energy, Wulff shape and binding of quantum drops given interface and quantum gas estimates
+  description: >-
+    Three conditional results for identical hard-core bosons or fermions in dimension d at least two,
+    at zero temperature with a positive kinetic coefficient and a positive finite spin count. Assume the model of Section 1. The even measurable short force has finite
+    range and is bounded and nonnegative outside the core of diameter one. The attractive kernel
+    is even, nonnegative, bounded, measurable, continuous almost everywhere, supported in
+    [-1,1]^d and of integral one. The fixed positive strength gives a negative minimum and
+    the two wells of (1.4).
+    For small inverse range gamma and large scaled particle number gamma^d N, Theorem 1.1 gives both
+    bounds on the surface term. Theorem 1.2 bounds the probability of failure of the Wulff shape
+    estimate for states near the energy infimum. Corollary 1.3 estimates the cost of splitting and
+    finds a nearby particle count with an attained internal ground energy. The named hypotheses include the profile
+    and compactness theorems of Alberti and Bellettini, quantitative Wulff stability of Figalli,
+    Maggi and Pratelli, the companion paper's thermodynamic limits, coarse bounds and finite-volume
+    estimates in block variables, and restriction and corridor estimates and a product identity for adjoining a normalized wave in an unused inner block.
+    The new wave's region and the old recorded region must be at distance at least one with zero short force between them.
+    Corollary 1.3 also takes local Rellich compactness as a hypothesis.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, math.AP, math.SP]
+  msc2020: [82B10, 82B26, 49Q20, 81V70]
+sources:
+- title: "Quantum Particles Can Form One Round Drop without a Container, with the Surface Tension of van der Waals"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25661062
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25661062
+  relationship: formalizes
+  note: >-
+    Preprint. The theorem numbers follow version 1 (10.5281/zenodo.25661063).
+- title: "Bosons and Fermions with a Weak Attraction of Long but Finite Range Can Jump in Density and, at Temperature Zero, Hold Themselves Together"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25657239
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25657239
+  relationship: other
+  note: >-
+    Version 1 supplies Coarse, Dilute, CanonicalLimit, TranslatedPartition and GroundProjections in block form.
+    Corollary 1.3 also assumes local Rellich compactness as in Section 7.8.
+    See Sections 1, 2 and 7, including Theorems 1.3 and 1.4, Lemma 2.1, (2.3),
+    the individual wall estimates of Lemmas 7.6 and 7.8 with Remark 7.15, gluing and (7.5). The guide gives the translation into block variables.
+- title: "A nonlocal anisotropic model for phase transitions. Part I: the optimal profile problem"
+  authors: [G. Alberti, G. Bellettini]
+  id: 10.1007/s002080050159
+  type: paper
+  location: https://doi.org/10.1007/s002080050159
+  relationship: other
+  note: "Theorems 2.4 and 3.3 on optimal profiles supply part of ProfileTheorems for all three conclusions."
+- title: "A non-local anisotropic model for phase transitions: asymptotic behaviour of rescaled energies"
+  authors: [G. Alberti, G. Bellettini]
+  id: 10.1017/S0956792598003453
+  type: paper
+  location: https://doi.org/10.1017/S0956792598003453
+  relationship: other
+  note: "Theorem 1.4 on open cubes gives CubeLimit. Remark 1.6 contributes to ProfileTheorems for all three conclusions."
+- title: "A mass transportation approach to quantitative isoperimetric inequalities"
+  authors: [A. Figalli, F. Maggi, A. Pratelli]
+  id: 10.1007/s00222-010-0261-z
+  type: paper
+  location: https://doi.org/10.1007/s00222-010-0261-z
+  relationship: other
+  note: "Theorems 1.1 and A.1 supply QuantitativeWulff, including the equality case, for all three conclusions."
+related_formalizations:
+- id: https://github.com/david44hello/paper_van_der_waals_finite_range/commit/1acbe85e9e3cc0485ae563b84dca01af6db53e5c
+  relationship: builds-on
+  note: >-
+    The earlier classical gas formalization supplies the definitions IsShortForce, IsLongForce,
+    ConvexFn and Admissible. The present library uses them in the quantum model.
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Surface energy, Wulff shape and binding of quantum drops given interface and quantum gas estimates
+  abstract: >-
+    Given interface theorems, quantum gas estimates and finite-volume state identities,
+    for each epsilon > 0 there are gamma_0, V_0 > 0 such that for 0 < gamma <= gamma_0 and
+    N >= V_0 gamma^(-d) the excess E(N) - mu_gamma N lies between (1-epsilon) S and (1+epsilon) S,
+    where S = kappa (N/rho_2)^((d-1)/d) / gamma. No asymptotic at fixed gamma is asserted.
+    Here mu_gamma is the large-N limit of E(N)/N at fixed gamma, rho_2 is the positive well
+    density and kappa is d times the d-th root of the volume of the Wulff body.
+    For each h, eta > 0 there are epsilon > 0 and corresponding positive thresholds such that
+    for sufficiently small positive gamma and sufficiently large gamma^d N
+    each state of convergent mean energy at most E(N) + epsilon N^((d-1)/d) / gamma has,
+    except on an event of outer probability at most eta, density averaged at width h in range
+    units within eta gamma^d N in L1 of some translate of the Wulff drop. For a radial kernel every
+    target with positive scaled mass is a ball. Given also local Rellich compactness, for each 0 < eta < 1/2 with its own thresholds
+    on gamma and gamma^d N, a split with both parts at least eta N has positive surface-scale
+    cost and some k in [(1-eta) N,N] has strict binding against all nontrivial splits and an attained internal minimum E(k).
+status:
+  scope: >-
+    All three numbered results of Section 1 are compared. The library proves deductions
+    from the named hypotheses. It does not construct the torus measurement, the bulk
+    states, the corridor operation or the binary product rule from microscopic definitions.
+    Several supporting estimates appear in the forms used by the proofs. Lemma 4.1 is used
+    along a sequence at an arbitrarily small selected block size. The comparison of Proposition
+    3.4 is for pure waves in bounded cubes. The shape theorem itself covers countable probability mixtures of normalized waves with convergent mean energy. CLAIM_MAP.tsv
+    records these forms. The physical examples discussed in the introduction and the
+    historical comparisons are outside the three results. The cited assertion about almost
+    every attraction strength is not proved in this library. The perimeter inputs use the
+    variational convention. Its identification with the reduced-boundary convention is not
+    separately formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The normal kernel is integrated using the displacement or its projected measure.
+    States are countable mixtures of normalized waves. The exceptional event in Theorem 1.2
+    is bounded in outer probability. Binding is expressed by attainment of the internal
+    energy infimum. The block hypotheses use the observables of the companion estimates
+    and simultaneous scale choices. The positive-pressure comparison is (7.5) of the companion.
+    The reference energy is defined by pressure duality and the canonical limit along all
+    sequences below close packing is assumed. The finite-volume assumptions include use of the translated wave's excess energy, the
+    number-sector estimates at positive observations, the invariant grand-canonical block
+    contributions and the bound on the debit of each removed particle. The physical realization of the block inputs
+    and the restriction, thinning and binary tensor operations remains outside the library.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: RoundDrops.Model
+  statements:
+  - source: >-
+      Theorem 1.1. For each epsilon > 0 there are gamma_0, V_0 > 0 such that for every
+      0 < gamma <= gamma_0 and N >= V_0 gamma^(-d) the two bounds hold with relative
+      error epsilon on E(N) minus mu_gamma N. The excess lies between (1-epsilon) S
+      and (1+epsilon) S with S as in the summary. Given the model conditions, interface theorems,
+      quantitative Wulff inequality, right-sided dilute limit at zero, canonical limit below close packing, coarse bounds, translated partition
+      and ground-state projection inputs.
+    lean: RoundDrops.Model.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.2. For each h, eta > 0 there are epsilon, gamma_0, V_0 > 0 such that for
+      0 < gamma <= gamma_0 and N >= V_0 gamma^(-d) every state with convergent mean energy at most
+      E(N) + epsilon N^((d-1)/d) / gamma satisfies the translated L1 estimate in scaled coordinates y = gamma x for a cube of physical
+      side h/gamma, with error at most eta gamma^d N except on an
+      event of outer probability at most eta. For radial attraction every drop with positive V is a ball. Same hypotheses
+      as Theorem 1.1.
+    lean: RoundDrops.Model.theorem_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Corollary 1.3. For each 0 < eta < 1/2 there are c, gamma_0, V_0 > 0 such that for
+      0 < gamma <= gamma_0 and N >= V_0 gamma^(-d) splits with both parts at least eta N cost at least c times N^((d-1)/d) / gamma. Some k in [(1-eta) N, N]
+      has strict binding against all nontrivial splits and a normalized internal ground state. Given the hypotheses
+      of Theorem 1.1 and local Rellich compactness.
+    lean: RoundDrops.Model.corollary_1_3
+    module: RegistryChallenge
+    status: proved
